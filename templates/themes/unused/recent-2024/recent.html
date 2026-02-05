@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ settings.title }}</title>
+    <meta name="description" content="An anonymous imageboard and fansite for discussion related to Vocaloid and its culture. Feel free to ramble about vocal-synths like a maniac with other anons." />
+    <meta name="keywords" content="vocaloid, imageboard, boards, forums, hatsune miku, rin kagamine, len kagamine, luka megurine, images, discussion, music, anime, fanart, vocal synth, utauloid, piapro, hatsune miku expo" />
+    <link rel="stylesheet" href="https://39chan.moe/templates/themes/recent/front_style.css">
+    {% if config.url_favicon %}
+    <link rel="shortcut icon" href="{{ config.url_favicon }}" />{% endif %}
+    {% if config.font_awesome %}
+    <link rel="stylesheet" href="{{ config.root }}{{ config.font_awesome_css }}">{% endif %}
+</head>
+
+<body>
+    <div class="topnav">
+        <img src="front_assets/small_logo.png" alt="Logo" class="logo">
+        <a href="rules.html">Rules</a>
+        <a href="news.html">News</a>
+        <a href="faq.html">FAQ</a>
+        <a href="/all">All Posts</a>
+        <a href="radio.html">24/7 Radio</a>
+    </div>
+
+
+    <div class="boardlist">
+        <div class="card-header-bl-cont">
+            <img src="front_assets/black-corner-1.png">
+            <div class="card-header-bl">
+                <img src="front_assets/board-list.png">
+            </div>
+            <img src="front_assets/black-corner-2.png">
+        </div>
+        <table>
+            <tr>
+                <th><b>Vocaloid</b></th>
+                <th><b>Other Topics</b></th>
+            </tr>
+            <tr>
+                <td><a href="/leek">Vocal Synthesizers</a></td>
+                <td><a href="/uta">Utaite &amp; NicoNico Singers</a></td>
+            </tr>
+            <tr>
+                <td><a href="/mmd">MikuMikuDance</a></td>
+                <td><a href="/fic">Literature &amp; Fiction</a> <b>(NSFW)</b></td>
+            </tr>
+            <tr>
+                <td><a href="/live">Cosplay, Conventions, Concerts</a></td>
+                <td><a href="/mu">Music/Random</a></td>
+            </tr>
+            <tr>
+                <td><a href="/o">Art / Oekaki</a> <b>(NSFW)</b></td>
+                <td><a href="/g">General Discussion</a></td>
+            </tr>
+            <tr>
+                <td><a href="/otn">Vocaloid/Hentai</a> <b>(NSFW)</b></td>
+                <td><a href="/meta">Site Discussion</a></td>
+            </tr>
+            <tr>
+                <td><a href="/c">Vocaloid/Cute</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="generic-box info">
+        <div class="card-header-cont">
+            <img src="front_assets/pink-corner.png">
+            <div class="card-header">
+                <img src="front_assets/about.png">
+            </div>
+        </div>
+        <div class="box">
+            <p>Welcome to <b>39chan</b> <i>(pronounced 'Mikuchan')</i>. We are an image-based anonymous discussion forum dedicated to the cultural phenomenon that is <b>Vocaloid</b>. Ever since its initial launch on September 19, 2024, <b>39chan</b> has aimed to provide a safe hub for the most hardcore of Vocaloid fans. Don't be shy, click on whichever board piques your interest and start posting.</p>
+            <p>Be sure to familiarize yourself with the <a href="rules.html">Rules</a> before posting, and read the <a href="faq.html">FAQ</a> if you wish to learn more about the site.</p>
+        </div>
+    </div>
+
+
+    <div class="generic-box data">
+        <div class="card-header-cont">
+            <img src="front_assets/pink-corner.png">
+            <div class="card-header">
+                <img src="front_assets/statistics.png">
+            </div>
+        </div>
+        <div class="box">
+            <ul>
+                <li>Total Posts: {{ stats.total_posts }}</li>
+                <li>Unique Users: {{ stats.unique_posters }}</li>
+                <li>Content Size: {{ stats.active_content|filesize }}</li>
+            </ul>
+            <div style="display: flex; justify-content: center;"><object data="/counter.php" style="background:#aaa; height:30px;"></object></div>
+        </div>
+    </div>
+
+    <div class="columns">
+        <div class="generic-box rim">
+            <div class="card-header-cont">
+                <img src="front_assets/pink-corner.png">
+                <div class="card-header">
+                    <img src="front_assets/recent-images.png">
+                </div>
+            </div>
+            <div class="box image">
+                <ul>
+                    {% for post in recent_images %}
+                    <li>
+                        <a href="{{ post.link }}">
+                            <img src="{{ post.src }}" style="width:{{ post.thumbwidth }}px;height:{{ post.thumbheight }}px" alt="">
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="generic-box rpo">
+            <div class="card-header-cont">
+                <img src="front_assets/pink-corner.png">
+                <div class="card-header">
+                    <img src="front_assets/recent-posts.png">
+                </div>
+            </div>
+            <div class="box">
+                <ul>
+                    {% for post in recent_posts %}
+                    <li>
+                        <strong>{{ post.board_name }}</strong>:
+                        <a href="{{ post.link }}">
+                            {{ post.snippet }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+<div style="font-size: 10px;">{% include 'footer.html' %}</div>
+</body>
+
+</html>

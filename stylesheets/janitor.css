@@ -1,0 +1,90 @@
+body {
+    background: #FFF2EE url('img/fade-pink.png') repeat-x 50% 0%;
+    color: #000;
+}
+
+header div.subtitle, h1 {
+    color: #0F0AAF;
+    text-align: center;
+}
+
+a, a:visited {
+    text-decoration: underline;
+    color: #00E;
+}
+
+div.post.reply {
+    background-color: #F0DAD6;
+    border-color: #d9b9b7;
+}
+
+div.post.reply.highlighted {
+    background: #F0C0B0;
+}
+
+span.trip {
+    color: #aaa;
+}
+
+.intro span.subject{
+    color: #5D0C0F;
+}
+
+.intro span.name {
+    color: #aaa;
+}
+
+.mentioned a{
+color: #229978;
+}
+
+div.boardlist {
+    color: #800000;
+}
+
+div.boardlist a {
+    color: #800000;
+}
+
+div.body a{
+    color: #229978 !important
+}
+
+.post-btn a{
+    color: #000080;
+}
+
+span.quote {
+    color: #85ABA1;
+}
+
+div.pages{
+    background-color: #F0DAD6;
+    border-color: #d9b9b7;
+}
+
+.theme-catalog div.thread {
+    background-color: #FFF2EE;
+    border: none;
+}
+
+.theme-catalog div.thread:hover {
+    background: #F0C0B0;
+}
+
+.theme-catalog div.thread img {
+    box-shadow: none;
+    border: none;
+}
+
+form table tr th{
+    background-color: #E89;
+    color: #000;
+    border: 1px solid #000;
+}
+
+div.banner {
+    background-color: #E89;
+    font-weight: bold;
+    border: 1px solid #800;
+}

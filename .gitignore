@@ -48,3 +48,15 @@ favicon.ico
 /local-instances
 
 /vendor/
+
+# 39CHAN BOARDS
+/inc/auth.php
+/c
+/g
+/j
+/leek
+/live
+/meta
+/mmd
+/negi
+/o

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--I apologize for the spaghetti code you're going to see here-->
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An anonymous imageboard and fansite for discussion related to Vocaloid and its culture. Feel free to ramble about vocal-synths like a maniac with other anons." />
+    <meta name="keywords" content="vocaloid, imageboard, boards, forums, hatsune miku, rin kagamine, len kagamine, luka megurine, images, discussion, music, anime, fanart, vocal synth, utauloid, piapro, hatsune miku expo" />
+    <title>39chan</title>
+    <link rel="stylesheet" href="https://39chan.moe/themes/standard.css">
+    {% if config.url_favicon %}
+    <link rel="shortcut icon" href="{{ config.url_favicon }}" />{% endif %}
+    {% if config.font_awesome %}
+    <link rel="stylesheet" href="{{ config.root }}{{ config.font_awesome_css }}">{% endif %}
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <img src="static/home/39logo.png" alt="39chan">
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-bar">
+            <a href="https://39chan.moe/rules.html" class="nav-link">Rules</a>
+            <a href="https://39chan.moe/faq.html" class="nav-link">FAQ</a>
+            <a href="https://tcc.39chan.moe/" class="nav-link">Downloads</a>
+            <a id="frames-button" href="https://39chan.moe/frames" target="_top" class="nav-link">Frames</a>
+            <a href="https://39chan.moe/radio.html" class="nav-link">Radio</a>
+            <a href="https://39chan.moe/linkus.html" class="nav-link">Link Us</a>
+            <a href="https://39chan.moe/all" class="nav-link active">View All Posts</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <div class="sidebar">
+               <a href="/rules.html"><img src="static/home/rules.png" id="rules-img" style="width: 300px;"></a>
+                <div class="sidebar-box about-box">
+                    <div class="box-header">About</div>
+                    <div class="box-content">
+                        <div class="background-container">
+                        <img id="side-banner" src="static/home/39logosmall.png"><br>
+                            <b>39chan</b> (pronounced "Mikuchan") is an anonymous English-language web forum for fans of Vocaloid. Since its initial launch on September 19, 2024, 39chan has grown into a space for casual discussion and has become the birthplace of various creatives, including artists, producers, and even UTAUloid makers. Due to the anonymous and unfiltered nature of the site, 39chan is intended for <b>users aged 18 and older</b>.
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="sidebar-box">
+                    <div class="box-header">Statistics</div>
+                    <div class="box-content">
+                        <div class="stat-item">Total Posts: <strong>{{ stats.total_posts }}</strong></div>
+                        <div class="stat-item">Unique Users: <strong>{{ stats.unique_posters }}</strong></div>
+                        <div class="stat-item">Storage: <strong>{{ stats.active_content|filesize }}</strong></div>
+                        <br>
+                        <div class="button-list">
+                            <a href="https://39chan.moe/stats.html" class="nav-link">Stats for Nerds</a>
+                        </div>
+                        <br>
+                        <div style="display: flex; justify-content: center;"><object data="/counter.php" style="background:#aaa; color:#fff; height:30px;"></object></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-box">
+                    <div class="box-header">Friends OF 39chan</div>
+                    <div class="box-content">
+                        <div class="friends">
+                            <a href="https://endchan.org/miku/" target="_blank"><img src="static/home/buttons/slashmiku.png"></a>
+                            <a href="https://wapchan.org/" target="_blank"><img src="static/home/buttons/wapchan.gif"></a>
+        		    <a href="https://403chan.org/" target="_blank"><img src="../static/home/buttons/403.png"></a>
+                            <a href="https://hikari3.ch/" target="_blank"><img src="static/home/buttons/hikari3.gif"></a>
+                            <a href="https://mikumikutogether.neocities.org/" target="_blank"><img src="static/home/buttons/mmt.gif"></a>
+                            <a href="https://holotower.org/" target="_blank"><img src="static/home/buttons/hlt.png"></a>
+                        </div>
+                        <br>
+                        <center>
+                            Do you want to affiliate with 39chan?<br><a href="https://39chan.moe/meta/res/416.html">Click here to learn how!</a>
+                        </center>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forum Categories -->
+            <div class="forum-area">
+                <!-- General Vocal-Synth Boards Category -->
+                <div class="category">
+                    <div class="category-header">
+                        <span>General Vocal-Synth Boards</span>
+                        <button class="nsfw-button">Display NSFW Boards</button>
+                    </div>
+                </div>
+
+                <div class="forum-table">
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/leek">Vocaloid Lounge</a></div>
+                            <div class="forum-desc">It's where the fun is at. Ramble about vocalsynths to your heart's content.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/1.png"></div>
+                    </div>
+
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/mmd">MikuMikuDance</a></div>
+                            <div class="forum-desc">Board for discussing the MikuMikuDance software as well as other 3D CG software.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/2.png"></div>
+                    </div>
+
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/live">Vocaloid Live Events</a></div>
+                            <div class="forum-desc">Discussion board for live events related to Vocaloid and other vocalsynths.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/3.png"></div>
+                    </div>
+                </div>
+
+                <!-- Artwork Sharing Boards Category -->
+                <div class="category">
+                    <div class="category-header">
+                        Artwork Sharing Boards
+                    </div>
+                </div>
+
+                <div class="forum-table">
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/c">Vocaloid/Cute</a></div>
+                            <div class="forum-desc">A board for sharing cute drawings of Vocalsynth characters.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/4.png"></div>
+                    </div>
+
+                    <div class="forum-row nsfw">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/o">Art/Oekaki</a><small style="color:red;"> (NSFW)</small></div>
+                            <div class="forum-desc">Share your own original artwork with the community. </div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/6.png"></div>
+                    </div>
+                </div>
+
+                <!-- Miscellaneous Boards Category -->
+                <div class="category">
+                    <div class="category-header">
+                        Miscellaneous Boards
+                    </div>
+                </div>
+
+                <div class="forum-table">
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/g">General Discussion</a></div>
+                            <div class="forum-desc">39chan's own 'everything else' section.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/7.png"></div>
+                    </div>
+
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/j">Japanese Culture</a></div>
+                            <div class="forum-desc">For all things Japan.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/8.png"></div>
+                    </div>
+
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/meta">Site Discussion</a></div>
+                            <div class="forum-desc">Yell at us for not doing our job correctly.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/9.png"></div>
+                    </div>
+                </div>
+
+                <!-- Recent Posts and Active Threads Section -->
+                <div class="activity-section">
+                    <div class="activity-columns">
+                        <!-- Recent Posts Section -->
+                        <div class="recent-posts-section">
+                            <div class="category">
+                                <div class="category-header">
+                                    Recent Posts
+                                </div>
+                            </div>
+
+                            <div class="recent-posts-content">
+                                {% for post in recent_posts %}
+                                <div class="recent-post"><strong>{{ post.board_name }}</strong> - <a href="{{ post.link }}">{{ post.snippet }}</a></div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Active Threads Section -->
+                        <div class="active-threads-section">
+                            <div class="category">
+                                <div class="category-header">
+                                    Active Threads
+                                </div>
+                            </div>
+                            <div class="active-threads-content">
+                                {% for thread in active_threads %}
+                                <div class="active-thread">
+                                    <div class="thread-thumbnail">
+                                        <img src="{{ thread.thumbnail }}" alt="Thread thumbnail" style="max-width: 100px; max-height: 100px;">
+                                    </div>
+                                    <div class="thread-info">
+                                        <strong>{{ thread.board_name }}</strong>
+                                        <div class="thread-title">
+                                            <a href="{{ thread.link }}">{{ thread.subject }}</a>
+                                        </div>
+                                        <div class="thread-stats">
+                                            {{ thread.replies }} replies • {{ thread.time_ago }}
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript" src="/verify.js"></script>
+        <script type="text/javascript" src="/toggleNSFW.js"></script>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="https://x.com/39chanmoe">Twitter</a> |
+                    <a href="https://bsky.app/profile/39chan.moe">Bluesky</a> |
+                    <a href="https://stats.uptimerobot.com/OdWm6iTfcy">Site Status</a> |
+                    <a href="https://39chan.moe/rss.xml">RSS Feed</a>
+                </div>
+                <div class="footer-info">
+                    Powered by vichan | 39chan ©2024-2025
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

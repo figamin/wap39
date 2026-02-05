@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" /> 	
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ settings.title }}</title>
+    <meta name="description" content="An anonymous imageboard and fansite for discussion related to Vocaloid and its culture. Feel free to ramble about vocal-synths like a maniac with other anons." />
+    <meta name="keywords" content="vocaloid, imageboard, boards, forums, hatsune miku, rin kagamine, len kagamine, luka megurine, images, discussion, music, anime, fanart, vocal synth, utauloid, piapro, hatsune miku expo" />
+    <link rel="stylesheet" href="https://39chan.moe/templates/themes/recent/39homenew.css">
+    {% if config.url_favicon %}
+    <link rel="shortcut icon" href="{{ config.url_favicon }}" />{% endif %}
+    {% if config.font_awesome %}
+    <link rel="stylesheet" href="{{ config.root }}{{ config.font_awesome_css }}">{% endif %}
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="home">
+            <img id="header" src="front_assets/39logo.png" alt="39chan Header">
+            <div class="navigation">
+                <a href="rules.html">Rules</a>
+                <a href="faq.html">FAQ</a>
+                <a href="radio.html">Radio</a>
+                <a href="https://tcc.39chan.moe/">Community</a>
+                <a href="/all">All Posts</a>
+            </div>
+        </div>
+        <div class="container">
+            <div class="section">
+                <div class="section-title">General Vocal-Synth Boards</div>
+                <a href="/leek" class="board-link">Vocal Synthesizers</a>
+                <div class="board-description">It's where the fun is at. Ramble about vocalsynths to your heart's content.</div>
+
+                <a href="/mmd" class="board-link">MikuMikuDance</a>
+                <div class="board-description">Board for discussing the MikuMikuDance software as well as other 3D CG software.</div>
+
+                <a href="/live" class="board-link">Vocaloid Live Events</a>
+                <div class="board-description">Discussion board for live events related to Vocaloid and other vocalsynths.</div>
+
+                <div class="section-title">Artwork Sharing Boards</div>
+
+                <a href="/c" class="board-link">Vocaloid/Cute</a>
+                <div class="board-description">A board for sharing cute drawings of Vocalsynth characters.</div>
+                
+                <a href="/otn" class="board-link nsfw-board">Vocaloid/Hentai <b>(NSFW)</b></a>
+                <div class="board-description nsfw-board">A place for those who think 0's and 1's are attractive.</div>
+
+                <a href="/o" class="board-link nsfw-board">Art / Oekaki <b>(NSFW)</b></a>
+                <div class="board-description nsfw-board">Share your own original artwork with the community.</div>
+                
+                <div class="section-title">Miscellaneous Boards</div>
+                <a href="/g" class="board-link">General Discussion</a>
+                <div class="board-description">39chan's own 'everything else' section.</div>
+
+                <a href="/j" class="board-link">Japanese Culture</a>
+                <div class="board-description">For all things Japan.</div>
+
+                <a href="/meta" class="board-link">Site Discussion</a>
+                <div class="board-description">Yell at us for not doing our job correctly.</div>
+                <button class="toggle-button" onclick="togglensfwBoards()">Show NSFW Boards</button>
+            </div>
+
+            <div class="section">
+                <div class="section-title">About</div>
+                <div class="content-section">
+                    <center>
+                        <img src="front_assets/fia.png" width="360" alt="Image">
+                        <p>Welcome to <b>39chan</b> <i>(pronounced 'Mikuchan')</i>. We are an anonymous discussion forum utilizing the 'chan' format, dedicated to the cultural phenomenon that is Vocaloid. Ever since its initial launch on September 19, 2024, we've aimed to provide a safe hub for the most <i>hardcore</i> of Vocaloid fans and highlight the community's endless creativity. So don't be shy, click on whichever board piques your interest and start posting.</p>
+                        <p>Be sure to familiarize yourself with the <a href="rules.html">Rules</a> before posting, and read the <a href="faq.html">FAQ</a> if you wish to learn more about the site.</p>
+                    </center>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <div class="section-title">Recent Posts</div>
+                <div class="content-section">
+                    <ul>
+                        {% for post in recent_posts %}
+                        <li>
+                            <strong>{{ post.board_name }}</strong> -
+                            <a href="{{ post.link }}">
+                                {{ post.snippet }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Statistics</div>
+                <center>
+                    <div class="stats-grid">
+                        <div>Total Posts: {{ stats.total_posts }}</div>
+                        <div>Active Users: {{ stats.unique_posters }}</div>
+                        <div>Storage: {{ stats.active_content|filesize }}</div>
+                    </div>
+
+                    <div style="display: flex; justify-content: center;"><object data="/counter.php" style="background:#aaa; color:#fff; height:30px;"></object></div>
+                </center>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Buddies</div>
+                <div class="buddy-list">
+                    <!--<a href="https://rottingangels.org" target="_blank"><img src="front_assets/buttons/raoe.png"></a>-->
+                    <a href="https://endchan.org/miku/" target="_blank"><img src="front_assets/buttons/slashmiku.png"></a>
+                    <a href="https://wapchan.org/" target="_blank"><img src="front_assets/buttons/wapchan.gif"></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <a href="https://x.com/39chanmoe"><img src="front_assets/ico_twt.png" width=50 alt="Twitter"></a>
+            <a href="https://bsky.app/profile/39chan.moe"><img src="front_assets/ico_bsky.png" width=50 alt="Bluesky"></a>
+        </div>
+    </div>
+    <script src="togglensfwfunction.js"></script>
+    <script src="verify.js"></script>
+</body>
+
+</html>

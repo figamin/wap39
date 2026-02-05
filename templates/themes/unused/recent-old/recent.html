@@ -1,0 +1,101 @@
+{% apply spaceless %}
+<!doctype html>
+<html>
+<head>
+        <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+	<title>{{ settings.title }}</title>
+    <meta name="description" content="An anonymous imageboard and fansite for discussion related to Vocaloid and its culture. Feel free to ramble about vocal-synths like a maniac with other anons." />
+    <meta name="keywords" content="vocaloid, imageboard, boards, forums, hatsune miku, rin kagamine, len kagamine, luka megurine, images, discussion, music, anime, fanart, vocal synth, utauloid, piapro, hatsune miku expo" />
+	<link rel="stylesheet" media="screen" href="{{ config.url_stylesheet }}"/>
+	<link rel="stylesheet" media="screen" href="{{ config.root }}{{ settings.css }}"/>
+	{% if config.url_favicon %}<link rel="shortcut icon" href="{{ config.url_favicon }}" />{% endif %}
+	{% if config.default_stylesheet.1 != '' %}<link rel="stylesheet" type="text/css" id="stylesheet" href="{{ config.uri_stylesheets }}{{ config.default_stylesheet.1 }}">{% endif %}
+	{% if config.font_awesome %}<link rel="stylesheet" href="{{ config.root }}{{ config.font_awesome_css }}">{% endif %}
+	{% include 'header.html' %}
+</head>
+<body>
+	{{ boardlist.top }}
+	<br>
+<div style="text-align: center;">
+		<img id="fp-banner" src="banner_cycle.php" style="margin:auto;" alt="Frontpage Banner">
+</div>
+		<div style="margin-top:10px;font-size:14px;text-align:center;">
+		<script src="/banner_cycle.js"></script>
+	    <a href="/rules.html">Rules</a> | <a href="/news.html">News</a> | <a href="/faq.html">FAQ</a> | <a href="/all">All Posts</a> 
+	    </div>
+	    
+		<div class="ban">
+		    <h2>What is 39chan?</h2>
+		    <p>39chan is an anonymous image-based bulletin board for the discussion of various topics. Functionally it is similar to other popular imageboards such as 4chan. However, 39chan focuses primarily on Vocaloid and other music-related topics such as Utaites. Despite being an imageboard, we aim to make 39chan a friendly place for everybody who has an interest in vocal-synth culture, so don't be shy, click on whichever board piques your interest and start posting.</p>
+		    <p>Be sure to familiarize yourself with the <a href="/rules.html">Rules</a> before posting, and read the <a href="/faq.html" title="Frequently Asked Questions">FAQ</a> if you wish to learn more about the site.</p>
+		</div>
+		
+<div class="ban" style="overflow:auto;">
+  <h2>Boards</h2>
+  <div id="fp-boardlist">
+    <h4 style="text-decoration: underline; display: inline;">Vocaloid</h4>
+    <ul id="fp-ul">
+      <li><a href="https://39chan.moe/leek/">Vocal Synthesizers</a></li>
+      <li><a href="https://39chan.moe/mmd/">MikuMikuDance</a></li>
+      <li><a href="https://39chan.moe/live/">Cosplay, Conventions, Concerts</a></li>
+      <li><a href="https://39chan.moe/o/">Art / Oekaki</a><span style="color:red;font-size:9px;"> (NSFW)</span></li>
+      <li><a href="https://39chan.moe/otn/">Vocaloid/Hentai</a><span style="color:red;font-size:9px;"> (NSFW)</span></li>
+      <li><a href="https://39chan.moe/c/">Vocaloid/Cute</a></li>
+    </ul>
+  </div>
+  <div id="fp-boardlist">
+    <h4 style="text-decoration: underline; display: inline;">Off-Topic</h4>
+    <ul id="fp-ul">
+      <li><a href="https://39chan.moe/uta/">Utaite &amp; NicoNico Singers</a></li>
+      <li><a href="https://39chan.moe/fic/">Literature &amp; Fanfiction</a><span style="color:red;font-size:9px;"> (NSFW)</span></li>
+      <li><a href="https://39chan.moe/mu/">Music / Random</a></li>
+      <li><a href="https://39chan.moe/g/">General Discussion</a></li>
+      <li><a href="https://39chan.moe/meta/">Site Discussion</a></li>
+    </ul>
+  </div>
+</div>
+<div style="display: flex; justify-content: center;"><object data="/counter.php" style="background:#aaa; height:30px;"></object></div>    
+	<div class="box-wrap">
+	    <h1>Recent Images</h1>
+		<div class="box image">
+			<ul>
+				{% for post in recent_images %}
+					<li>
+						<a href="{{ post.link }}">
+							<img src="{{ post.src }}" style="width:{{ post.thumbwidth }}px;height:{{ post.thumbheight }}px" alt="">
+						</a>
+					</li>
+				{% endfor %}
+			</ul>
+		</div>
+		<div class="mainBox">
+			<h2>Latest Posts</h2>
+			<ul>
+				{% for post in recent_posts %}
+					<li>
+						<strong>{{ post.board_name }}</strong>: 
+						<a href="{{ post.link }}">
+							{{ post.snippet }}
+						</a>
+					</li>
+				{% endfor %}
+			</ul>
+		</div>
+		<div class="mainBox">
+			<h2>Stats</h2>
+			<ul>
+				<li>Total posts: {{ stats.total_posts }}</li>
+				<li>Unique posters: {{ stats.unique_posters }}</li>
+				<li>Active content: {{ stats.active_content|filesize }}</li>
+			</ul>
+		</div>
+	</div>
+	
+	
+	<hr/>
+
+	{% include 'footer.html' %}
+	
+</body>
+</html>
+{% endapply %}

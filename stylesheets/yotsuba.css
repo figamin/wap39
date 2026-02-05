@@ -69,11 +69,12 @@ table.modlog tr th {
 	background: #EA8;
 }
 
+img.banner, img.board_image {
+        border: 1px solid #800;
+}
+
 /* options.js */
 #options_div, #alert_div {
 	background: #f0e0d6;
 }
 
-.desktop-style div.boardlist:nth-child(1) {
-	background-color: #F0E0D6;
-}

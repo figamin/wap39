@@ -243,9 +243,9 @@
 				}
 
 				// Disable embedding if configured so
-				if (!settings.get('show_embed', false) && $td.find('input[name="embed"]').length) {
-					$(this).remove();
-				}
+				//if (!settings.get('show_embed', false) && $td.find('input[name="embed"]').length) {
+				//	$(this).remove();
+				//}
 
 				// Remove oekaki if existent
 				if ($(this).is('#oekaki')) {
@@ -253,9 +253,9 @@
 				}
 
 				// Remove upload selection
-				if ($td.is('#upload_selection')) {
-					$(this).remove();
-				}
+				//if ($td.is('#upload_selection')) {
+				//	$(this).remove();
+				//}
 				
 				// Remove mod controls, because it looks shit.
 				if ($td.find('input[type="checkbox"]').length) {

@@ -1,0 +1,364 @@
+// Vocaloid CAPTCHA Integration Class
+class TouhouCaptchaIntegration {
+    constructor(serverUrl = 'https://39chan.moe/api/') {
+        this.serverUrl = serverUrl;
+        this.currentChallenge = null;
+        this.selectedIndices = new Set();
+        this.isVerified = false;
+        this.captchaToken = null;
+        this.onceUsed = true;
+        this.cookieValid = false;
+        this.initEventListeners();
+        this.updateFormState();
+        this.preventTampering();
+    }
+    
+    preventTampering() {
+        // Add basic tampering detection
+        let _isVerified = false;
+        Object.defineProperty(this, 'isVerified', {
+            get: function() { return _isVerified; },
+            set: function(value) {
+                if (value === true && !this.captchaToken) {
+                    //console.warn('🚨 Tampering detected: Cannot set isVerified without valid token');
+                    //_isVerified = false;
+                    this.updateFormState();
+                    return;
+                }
+                _isVerified = value;
+                this.updateFormState();
+            }
+        });
+    }
+    initEventListeners() {
+        document.querySelectorAll('.loadTouhouCaptcha').forEach(el => {
+    el.addEventListener('click', () => {
+        this.loadCaptcha();
+    });
+});
+
+        
+        // Add focus listeners to form inputs to auto-open CAPTCHA
+        const formInputs = document.querySelectorAll('#topPostForm input[type="text"], #topPostForm textarea, #topPostForm input[type="email"]');
+        formInputs.forEach(input => {
+            if (input.id !== 'touhou_captcha_token') {
+                input.addEventListener('focus', () => {
+                    if (!this.isVerified) {
+                        document.getElementById('touhouCaptchaSection').open = true;
+                    }
+                });
+            }
+        });
+    }
+    async checkCookieValidity() {
+        try {
+            const res = await fetch(`${this.serverUrl}/api/verify-cookie`, {
+                method: 'GET',
+                credentials: 'include' // ensure vocaloid_pass cookie is sent
+            });
+
+            if (!res.ok) {
+                console.warn("Touhou CAPTCHA: verify-cookie request failed:", res.status);
+                return false;
+            }
+
+            const data = await res.json();
+            console.log("Touhou CAPTCHA DEBUG: verify-cookie response", data);
+
+            if (data.valid === true) {
+                this.isVerified = true;
+                this.captchaToken = 'COOKIE_VALID'; // marker to satisfy preventTampering
+                this.showStatus('success', '✅ Vocaloid pass is still valid. Posting enabled.');
+                return true;
+            }
+
+            return false;
+        } catch (err) {
+            console.error("Touhou CAPTCHA: verify-cookie error:", err);
+            return false;
+        }
+    }
+
+            async updateFormState() {
+        const submitBtns = document.querySelectorAll('input[type="submit"][name="post"]');
+        const captchaBtns = document.getElementsByClassName('loadTouhouCaptcha');
+        const tokenField = document.getElementById('touhou_captcha_token');
+
+        // 🔍 Always check cookie validity first
+        if(this.onceUsed)
+        {
+            this.cookieValid = await this.checkCookieValidity();
+            this.onceUsed = false;
+        }
+
+        if ((this.isVerified && this.captchaToken) || this.cookieValid) {
+            for (const btn of captchaBtns) {
+    if (this.cookieValid) {
+                    btn.innerText = "Already Verified";
+                }
+}
+            //tokenField.value = this.captchaToken;
+submitBtns.forEach(btn => btn.disabled = false);
+        } else if (this.isVerified && this.captchaToken) {
+            submitBtns.forEach(btn => btn.disabled = false);
+            //tokenField.value = this.captchaToken;
+} else {
+            submitBtns.forEach(btn => btn.disabled = true);
+            //tokenField.value = '';
+        }
+    }
+
+
+    
+    async loadCaptcha() {
+        const contentDivs = document.querySelectorAll('.touhouCaptchaContent');
+
+        const loadBtn = document.getElementById('loadTouhouCaptcha');
+        contentDivs.forEach(div => {
+    div.innerHTML = '<div class="loading">🔄 Loading Vocaloid character challenge...</div>';
+});
+        
+        if(loadBtn !== null)
+        {
+        loadBtn.disabled = true;
+        }
+
+        
+        try {
+            const response = await fetch(`${this.serverUrl}/api/captcha`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            
+            if (!response.ok) {
+                throw new Error(`Server error: ${response.status} ${response.statusText}`);
+            }
+            
+            const captchaData = await response.json();
+            
+            this.currentChallenge = {
+                id: captchaData.id,
+                displayTag: captchaData.displayTag,
+                images: captchaData.images
+            };
+            
+            this.selectedIndices.clear();
+            this.renderChallenge();
+            
+        } catch (error) {
+            console.error('CAPTCHA loading failed:', error);
+            this.showStatus('error', `❌ Failed to load CAPTCHA: ${error.message}`);
+            contentDivs.forEach(div => {
+    div.innerHTML = `
+                <div class="captcha-status error">
+                    ❌ Failed to load CAPTCHA: ${error.message}
+                </div>
+                <button type="button" class="captcha-btn" onclick="touhouCaptcha.loadCaptcha()">Retry</button>
+            `;
+});
+            
+        }
+    }
+    
+    renderChallenge() {
+        if (!this.currentChallenge) return;
+        
+        const { displayTag, images } = this.currentChallenge;
+        
+        let html = `
+            <div class="captcha-status pending">
+                <strong>Select all images of ${displayTag}</strong>
+            </div>
+            <div class="image-grid">
+        `;
+        
+        images.forEach((image, index) => {
+            html += `
+                <div class="image-option" data-index="${index}">
+                    <img src="${image.url}" alt="Character ${index + 1}" 
+                         onerror="this.src='${image.preview_url || image.url}'">
+                </div>
+            `;
+        });
+        
+        html += `
+            </div>
+            <div class="captcha-controls">
+                <button type="button" class="captcha-btn" id="submitCaptcha" disabled>Verify Selection</button>
+                <button type="button" class="captcha-btn secondary" id="newCaptcha">New Challenge</button>
+            </div>
+        `;
+        
+        //document.getElementById('touhouCaptchaContent').innerHTML = html;
+        const newDivs = document.querySelectorAll('.touhouCaptchaContent');
+        newDivs.forEach(div => {
+    div.innerHTML = html;
+});
+
+        
+        document.querySelectorAll('.image-option').forEach(option => {
+            option.addEventListener('click', () => {
+                this.toggleImageSelection(option);
+            });
+        });
+        
+        document.getElementById('submitCaptcha').addEventListener('click', () => {
+            this.submitCaptcha();
+        });
+        
+        document.getElementById('newCaptcha').addEventListener('click', () => {
+            this.loadCaptcha();
+        });
+        
+        this.updateSelectionInfo();
+    }
+    
+    toggleImageSelection(option) {
+        const index = parseInt(option.getAttribute('data-index'));
+        
+        if (this.selectedIndices.has(index)) {
+            this.selectedIndices.delete(index);
+            option.classList.remove('selected');
+        } else if (this.selectedIndices.size < 3) {
+            this.selectedIndices.add(index);
+            option.classList.add('selected');
+        }
+        
+        this.updateSelectionInfo();
+    }
+    
+    updateSelectionInfo() {
+        const selectedCountSpan = document.getElementById('selectedCount');
+        const submitBtn = document.getElementById('submitCaptcha');
+        
+        if (selectedCountSpan) {
+            selectedCountSpan.textContent = this.selectedIndices.size;
+        }
+        
+        if (submitBtn) {
+            submitBtn.disabled = this.selectedIndices.size !== 3;
+        }
+    }
+    
+    async submitCaptcha() {
+        if (this.selectedIndices.size !== 3) {
+            alert('Please select exactly 3 images!');
+            return;
+        }
+        
+        const submitBtn = document.getElementById('submitCaptcha');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Verifying...';
+        document.getElementById('touhou_captcha_token').value = JSON.stringify({captchaId: this.currentChallenge.id, selectedIndices: Array.from(this.selectedIndices).sort((a, b) => a - b)});
+        try {
+            const response = await fetch(`${this.serverUrl}/api/validate`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    captchaId: this.currentChallenge.id,
+                    selectedIndices: Array.from(this.selectedIndices).sort((a, b) => a - b)
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error(`Validation failed: ${response.statusText}`);
+            }
+            
+            const result = await response.json();
+            this.handleValidationResult(result.isValid, result.verificationToken);
+            
+        } catch (error) {
+            console.error('Validation error:', error);
+            this.showStatus('error', `❌ Validation Error: ${error.message}`);
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
+    }
+    
+    handleValidationResult(isCorrect, verificationToken) {
+        if (isCorrect && verificationToken) {
+            this.captchaToken = verificationToken;
+            this.isVerified = true;
+            this.showStatus('success', '✅ CAPTCHA verification successful! Posting is now enabled<br>for the next 30 minutes on this browser.');
+            const submitBtn = document.getElementById('submitCaptcha');
+            submitBtn.textContent = 'Success!';
+            
+        } else {
+            this.showStatus('error', '❌ Incorrect selection. Please try again with a new challenge.');
+            
+            setTimeout(() => {
+                this.loadCaptcha();
+            }, 2000);
+        }
+        
+        document.querySelectorAll('.image-option').forEach(option => {
+            option.style.cursor = 'default';
+            option.onclick = null;
+        });
+        
+        document.getElementById('submitCaptcha').disabled = true;
+    }
+    
+    showStatus(type, message) {
+        const statusDiv = document.querySelector('.captcha-status');
+        if (statusDiv) {
+            statusDiv.className = `captcha-status ${type}`;
+            statusDiv.innerHTML = message;
+        }
+    }
+}
+
+// Initialize the Touhou CAPTCHA integration
+let touhouCaptcha;
+document.addEventListener('DOMContentLoaded', () => {
+    // Change this URL to match your CAPTCHA server location
+    touhouCaptcha = new TouhouCaptchaIntegration('https://39chan.moe/api/');
+    touhouCaptcha.updateFormState();
+});
+
+// Original form functions
+function toggleEmoteBox() {
+    var emoteBox = document.getElementById("emotebox");
+    var toggleBtn = document.getElementById("toggleEmotes");
+    
+    if (emoteBox.style.display === "none") {
+        emoteBox.style.display = "block";
+        toggleBtn.textContent = "Hide Emotes";
+    } else {
+        emoteBox.style.display = "none";
+        toggleBtn.textContent = "Show Emotes";
+    }
+}
+
+$(".emote").click(function() {
+    var shortcode = ':' + this.src.replace(".gif","").replace(/^.*[\\\/]/, '') + ':';
+    $('#body').val($('#body').val() + shortcode);
+});
+
+// Enhanced doPost function with Touhou CAPTCHA validation
+/*
+function doPost(form) {
+    // Check if Touhou CAPTCHA is verified
+    const captchaToken = document.getElementById('touhou_captcha_token').value;
+    if (!captchaToken) {
+        alert('🚨 Please complete the Vocaloid character verification first!\n\nScroll up and complete the character identification challenge.');
+        document.getElementById('touhouCaptchaSection').open = true;
+        console.log("NO CAPTCHA TOKEN");
+        return false;
+    }
+    console.log("CALL ORIGINAL DOPOST");
+    // If there's an original doPost function, call it
+    if (window.originalDoPost && typeof window.originalDoPost === 'function') {
+        return window.originalDoPost(form);
+    }
+    
+    // Default behavior: allow form submission if CAPTCHA is verified
+    return true;
+}
+
+// Save original doPost if it exists
+if (typeof doPost !== 'undefined') {
+    window.originalDoPost = doPost;
+}
+*/

@@ -47,9 +47,18 @@ onReady(function() {
 				reply_id + '</a>');
 			link.appendTo($mentioned)
 
-			if (window.init_hover) {
-				link.each(init_hover);
+			if (window.initHover) {
+				link.each(initHover);
 			}
+/*if (typeof window.initHover === 'function') {
+    console.log('initHover function exists');
+    console.log('Link element:', link[0]);
+    console.log('Link text:', link.text());
+    console.log('Link href:', link.attr('href'));
+    link.each(window.initHover);
+} else {
+    console.log('initHover function does not exist');
+}*/
 		});
 	};
 

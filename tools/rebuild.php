@@ -46,7 +46,7 @@ $twig->getCache()->clear();
 
 if(!$options['quiet'])
 	echo "Regenerating theme files...\n";
-rebuildThemes('all');
+rebuild_themes('all');
 
 if(!$options['quiet'])
 	echo "Generating Javascript file...\n";

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--I apologize for the spaghetti code you're going to see here-->
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An anonymous imageboard and fansite for discussion related to Vocaloid and its culture. Feel free to ramble about vocal-synths like a maniac with other anons." />
+    <meta name="keywords" content="vocaloid, imageboard, boards, forums, hatsune miku, rin kagamine, len kagamine, luka megurine, images, discussion, music, anime, fanart, vocal synth, utauloid, piapro, hatsune miku expo" />
+    <title>39chan</title>
+    {% if "now"|date("m") == "12" and "now"|date("d") <= "25" %}
+    <link rel="stylesheet" href="https://39chan.moe/themes/xmas.css">
+    {% else %}
+    <link rel="stylesheet" href="https://39chan.moe/themes/standard.css">
+    {% endif %}
+    {% if config.url_favicon %}
+    <link rel="shortcut icon" href="{{ config.url_favicon }}" />{% endif %}
+    {% if config.font_awesome %}
+    <link rel="stylesheet" href="{{ config.root }}{{ config.font_awesome_css }}">{% endif %}
+    <link rel="manifest" href="/manifest.json">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <img src="static/home/39logo.png" alt="39chan">
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-bar">
+            <a href="https://39chan.moe/rules.html" class="nav-link">Rules</a>
+            <a href="https://39chan.moe/faq.html" class="nav-link">FAQ</a>
+            <a href="https://tcc.39chan.moe/" class="nav-link">Downloads</a>
+            <a id="frames-button" href="https://39chan.moe/frames/" target="_top" class="nav-link">Frames</a>
+            <a href="https://39chan.moe/radio.html" class="nav-link">Radio</a>
+            <a href="https://39chan.moe/linkus.html" class="nav-link">Link Us</a>
+            <a href="https://39chan.moe/all/" class="nav-link active">View All Posts</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-box about-box">
+                    <div class="box-header">About</div>
+                    <div class="box-content">
+                        <div class="background-container">
+                            <img id="side-banner" src="static/home/39logosmall.png"><br>
+                            <b>39chan</b> (pronounced "Mikuchan") is an anonymous English-language web forum for fans of Vocaloid. Since its initial launch on September 19, 2024, 39chan has grown into a space for casual discussion and has become the birthplace of various creatives, including artists, producers, and even UTAUloid makers. Due to the anonymous and unfiltered nature of the site, 39chan is intended for <b>users aged 18 and older</b>.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-box">
+                    <div class="box-header">Statistics</div>
+                    <div class="box-content">
+                        <div class="stat-item">Total Posts: <strong>{{ stats.total_posts }}</strong></div>
+                        <div class="stat-item">Unique Users: <strong>{{ stats.unique_posters }}</strong></div>
+                        <div class="stat-item">Storage: <strong>{{ stats.active_content|filesize }}</strong></div>
+                        <br>
+                        <div class="button-list">
+                            <a href="https://39chan.moe/stats.html" class="nav-link">Stats for Nerds</a>
+                        </div>
+                        <br>
+                        <div id="user-counter" style="font-size: 11px; text-align: center; color: #E0E0E0;">
+                            Loading user count...
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-box">
+                    <div class="box-header">Friends OF 39chan</div>
+                    <div class="box-content">
+                        <div class="friends">
+                            <a href="https://endchan.org/miku/" target="_blank"><img src="static/home/buttons/slashmiku.png"></a>
+                            <a href="https://wapchan.org/" target="_blank"><img src="static/home/buttons/wapchan.gif"></a>
+                            <a href="https://hikari3.ch/" target="_blank"><img src="static/home/buttons/hikari3.gif"></a>
+                            <a href="https://kissu.moe/" target="_blank"><img src="static/home/buttons/kissu.gif"></a>
+                            <a href="https://mikumikutogether.neocities.org/" target="_blank"><img src="static/home/buttons/mmt.gif"></a>
+                            <a href="https://holotower.org/" target="_blank"><img src="static/home/buttons/hlt.png"></a>
+                        </div>
+                        <br>
+                        <center>
+                            Do you want to affiliate with 39chan?<br><a href="https://39chan.moe/meta/res/416.html">Click here to learn how!</a>
+                        </center>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forum Categories -->
+            <div class="forum-area">
+                <!-- General Vocal-Synth Boards Category -->
+                <div class="category">
+                    <div class="category-header">
+                        <span>General Vocal-Synth Boards</span>
+                        <button class="nsfw-button">Display NSFW Boards</button>
+                    </div>
+                </div>
+
+                <div class="forum-table">
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/leek/">Vocaloid Lounge</a></div>
+                            <div class="forum-desc">It's where the fun is at. Ramble about vocalsynths to your heart's content.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/1.png"></div>
+                    </div>
+
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/mmd/">MikuMikuDance</a></div>
+                            <div class="forum-desc">Board for discussing the MikuMikuDance software as well as other 3D CG software.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/2.png"></div>
+                    </div>
+
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/live/">Vocaloid Live Events</a></div>
+                            <div class="forum-desc">Discussion board for live events related to Vocaloid and other vocalsynths.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/3.png"></div>
+                    </div>
+                </div>
+
+                <!-- Artwork Sharing Boards Category -->
+                <div class="category">
+                    <div class="category-header">
+                        Artwork Sharing Boards
+                    </div>
+                </div>
+
+                <div class="forum-table">
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/c/">Vocaloid/Cute</a></div>
+                            <div class="forum-desc">A board for sharing cute drawings of Vocalsynth characters.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/4.png"></div>
+                    </div>
+
+                    <div class="forum-row nsfw">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/o/">Art/Oekaki</a><small style="color:red;"> (NSFW)</small></div>
+                            <div class="forum-desc">Share your own original artwork with the community. </div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/6.png"></div>
+                    </div>
+                </div>
+
+                <!-- Miscellaneous Boards Category -->
+                <div class="category">
+                    <div class="category-header">
+                        Miscellaneous Boards
+                    </div>
+                </div>
+
+                <div class="forum-table">
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/g/">General Discussion</a></div>
+                            <div class="forum-desc">39chan's own 'everything else' section.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/7.png"></div>
+                    </div>
+
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/j/">Japanese Culture</a></div>
+                            <div class="forum-desc">For all things Japan.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/8.png"></div>
+                    </div>
+
+                    <div class="forum-row">
+                        <div class="forum-info">
+                            <div class="forum-title"><a href="/meta/">Site Discussion</a></div>
+                            <div class="forum-desc">Yell at us for not doing our job correctly.</div>
+                        </div>
+                        <div class="forum-icon"><img src="static/home/ico/9.png"></div>
+                    </div>
+                </div>
+
+                <!-- Recent Posts and Active Threads Section -->
+                <div class="activity-section">
+                    <div class="activity-columns">
+                        <!-- Recent Posts Section -->
+                        <div class="recent-posts-section">
+                            <div class="category">
+                                <div class="category-header">
+                                    Recent Posts
+                                </div>
+                            </div>
+
+                            <div class="recent-posts-content">
+                                {% for post in recent_posts %}
+                                <div class="recent-post"><strong>{{ post.board_name }}</strong> - <a href="{{ post.link }}">{{ post.snippet }}</a></div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Active Threads Section -->
+                        <div class="active-threads-section">
+                            <div class="category">
+                                <div class="category-header">
+                                    Active Threads
+                                </div>
+                            </div>
+                            <div class="active-threads-content">
+                                {% for thread in active_threads %}
+                                <div class="active-thread">
+                                    <div class="thread-thumbnail">
+                                        <img src="{{ thread.thumbnail }}" alt="Thread thumbnail" style="max-width: 100px; max-height: 100px;">
+                                    </div>
+                                    <div class="thread-info">
+                                        <strong>{{ thread.board_name }}</strong>
+                                        <div class="thread-title">
+                                            <a href="{{ thread.link }}">{{ thread.subject }}</a>
+                                        </div>
+                                        <div class="thread-stats">
+                                            {{ thread.replies }} replies •
+                                            <span class="time-ago" data-timestamp="{{ thread.bump_timestamp }}">{{ thread.time_ago }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="sidebar-box">
+                    <div class="box-header">Recent Images</div>
+                    <div class="box-content">
+                        <div class="recent-images-container">
+                            <button class="image-nav-btn prev-btn" onclick="scrollImages(-1)">&lt;</button>
+                            <div class="recent-images-gallery">
+                                {% for post in recent_images %}
+                                <div class="recent-image-item">
+                                    <a href="{{ post.link }}">
+                                        <img src="{{ post.src }}" alt="Recent image">
+                                    </a>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <button class="image-nav-btn next-btn" onclick="scrollImages(1)">&gt;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-sidebar">
+                <div class="sidebar-box">
+                    <div class="box-header">Featured Threads</div>
+                    <div class="box-content">
+                       <div class="featured-thread">
+                            <div class="featured-thread-thumbnail">
+                                <img src="https://39chan.moe/leek/thumb/1767592308514.webp">
+                            </div>
+                            <div class="featured-thread-info">
+                                <div class="featured-thread-title">
+                                    <a href="https://39chan.moe/leek/res/13659.html">/leek/ SINGS #2: minato - RIP = RELEASE</a>
+                                </div>
+                                <div class="featured-thread-board">Vocaloid Lounge</div>
+                            </div>
+                        </div>
+
+                        <div class="featured-thread">
+                            <div class="featured-thread-thumbnail">
+                                <img src="https://39chan.moe/live/thumb/1761322663073.jpg">
+                            </div>
+                            <div class="featured-thread-info">
+                                <div class="featured-thread-title">
+                                    <a href="https://39chan.moe/live/res/586.html">MIKUEXPO 2026</a>
+                                </div>
+                                <div class="featured-thread-board">Vocaloid Live Events</div>
+                            </div>
+                        </div>
+
+                        <div class="featured-thread">
+                            <div class="featured-thread-thumbnail">
+                                <img src="https://39chan.moe/live/thumb/1756137237586.jpeg">
+                            </div>
+                            <div class="featured-thread-info">
+                                <div class="featured-thread-title">
+                                    <a href="https://39chan.moe/live/res/467.html">AHS Sensation Live</a>
+                                </div>
+                                <div class="featured-thread-board">Vocaloid Live Events</div>
+                            </div>
+                        </div>
+
+
+                        <div class="featured-thread">
+                            <div class="featured-thread-thumbnail">
+                                <img src="https://39chan.moe/live/thumb/1761091511014.jpg">
+                            </div>
+                            <div class="featured-thread-info">
+                                <div class="featured-thread-title">
+                                    <a href="https://39chan.moe/live/res/576.html">Kikuo World Tour 2026</a>
+                                </div>
+                                <div class="featured-thread-board">Vocaloid Live Events</div>
+                            </div>
+                        </div>
+
+                        <div class="featured-thread">
+                            <div class="featured-thread-thumbnail">
+                                <img src="https://39chan.moe/leek/thumb/1760854139983.jpg">
+                            </div>
+                            <div class="featured-thread-info">
+                                <div class="featured-thread-title">
+                                    <a href="https://39chan.moe/leek/res/10609.html">Do you think it will come out...</a>
+                                </div>
+                                <div class="featured-thread-board">Vocaloid Lounge</div>
+                            </div>
+                        </div>
+
+                        <div class="featured-thread">
+                            <div class="featured-thread-thumbnail">
+                                <img src="https://39chan.moe/leek/thumb/1764208199811.png">
+                            </div>
+                            <div class="featured-thread-info">
+                                <div class="featured-thread-title">
+                                    <a href="https://39chan.moe/leek/res/11641.html">Vocaloid News Thread #2</a>
+                                </div>
+                                <div class="featured-thread-board">Vocaloid Lounge</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <a href="/rules.html"><img src="static/home/rules.png" id="rules-img" style="width: 300px;"></a>
+                <div class="sidebar-box">
+                    <div class="box-header">Official Links</div>
+                    <div class="box-content">
+                        <div class="quick-link">
+                            <a href="https://www.vocaloid.com/">VOCALOID.com</a>
+                        </div>
+                        <div class="quick-link">
+                            <a href="https://piapro.net/">Piapro</a>
+                        </div>
+                        <div class="quick-link">
+                            <a href="https://karent.jp/">KARENT</a>
+                        </div>
+                        <div class="quick-link">
+                            <a href="https://magicalmirai.com/">Magical Mirai</a>
+                        </div>
+                        <div class="quick-link">
+                            <a href="https://mikuexpo.com/">MikuExpo</a>
+                        </div>
+                        <div class="quick-link">
+                            <a href="https://www.ah-soft.com/">AH-Software</a>
+                        </div>
+                        <div class="quick-link">
+                            <a href="https://internetmusicsoft.com/">Internet Co., Ltd.</a>
+                        </div>
+                        <div class="quick-link">
+                            <a href="https://zero-g.co.uk/">Zero-G</a>
+                        </div>
+                        <div class="quick-link">
+                            <a href="https://eclipsedsounds.com/">Eclipsed Sounds</a>
+                        </div>
+                        <div class="quick-link">
+                            <a href="https://www.vocatone.studio/">Vocatone</a>
+                        </div>
+                        <div class="quick-link">
+                            <a href="https://dreamtonics.com/">Dreamtonics</a>
+                        </div>
+                        <div class="quick-link">
+                            <a href="https://www.youtube.com/user/HatsuneMiku">Hatsune Miku on YouTube (39ch)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript" src="/verify.js"></script>
+        <script type="text/javascript" src="/toggleNSFW.js"></script>
+        <script type="text/javascript" src="/galleryJS.js"></script>
+        <script>
+            function updateUserCount() {
+                console.log('Starting fetch...');
+
+                fetch('counter-api.php')
+                    .then(response => {
+                        console.log('Got response:', response.status, response.statusText);
+                        return response.text();
+                    })
+                    .then(data => {
+                        console.log('Raw data:', data);
+                        const parsed = JSON.parse(data);
+                        console.log('Parsed data:', parsed);
+
+                        document.getElementById('user-counter').innerHTML =
+                            `<b>${parsed.users}</b> users online in the last 10 minutes!`;
+                    })
+                    .catch(error => {
+                        console.error('Error occurred:', error);
+                        document.getElementById('user-counter').innerHTML =
+                            '<span style="color: red;">Error: ' + error.message + '</span>';
+                    });
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('DOM loaded, starting user count update...');
+                updateUserCount();
+            });
+
+        </script>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="https://x.com/39chanmoe">Twitter</a> |
+                    <a href="https://bsky.app/profile/39chan.moe">Bluesky</a> |
+                    <a href="https://stats.uptimerobot.com/OdWm6iTfcy">Site Status</a> |
+                    <a href="https://39chan.moe/rss.xml">RSS Feed</a>
+                </div>
+                <div class="footer-info">
+                    Powered by vichan | 39chan ©2024-2025<br>
+                    39chan is not associated with Yamaha, the Vocaloid brand or any of the contents discussed on the site<br>
+                    All trademarks and copyrights on this page are owned by their respective parties. Images uploaded are the responsibility of the Poster. Comments are owned by the Poster.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function timeAgo(unixTimestamp) {
+            const now = Math.floor(Date.now() / 1000);
+            const diff = now - unixTimestamp;
+
+            if (diff < 0) {
+                return "In the future";
+            }
+
+            const days = Math.floor(diff / 86400);
+            const hours = Math.floor((diff % 86400) / 3600);
+            const minutes = Math.floor((diff % 3600) / 60);
+
+            const parts = [];
+            if (days > 0) parts.push(days + ' day' + (days > 1 ? 's' : ''));
+            if (hours > 0) parts.push(hours + ' hour' + (hours > 1 ? 's' : ''));
+            if (minutes > 0) parts.push(minutes + ' minute' + (minutes > 1 ? 's' : ''));
+
+            if (parts.length === 0) {
+                return 'Just now';
+            }
+
+            return parts.join(', ') + ' ago';
+        }
+
+        function updateTimestamps() {
+            const timeElements = document.querySelectorAll('.time-ago[data-timestamp]');
+
+            timeElements.forEach(element => {
+                const timestamp = parseInt(element.dataset.timestamp);
+                if (!isNaN(timestamp)) {
+                    element.textContent = timeAgo(timestamp);
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTimestamps();
+
+            setInterval(updateTimestamps, 30000);
+        });
+
+    </script>
+</body>
+
+</html>

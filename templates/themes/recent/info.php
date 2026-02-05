@@ -2,10 +2,10 @@
 	$theme = Array();
 	
 	// Theme name
-	$theme['name'] = 'RecentPosts';
+	$theme['name'] = '39chan Home - Jan 2026';
 	// Description (you can use Tinyboard markup here)
-	$theme['description'] = 'Show recent posts and images, like 4chan.';
-	$theme['version'] = 'v1.0';
+	$theme['description'] = 'An even more updated version of the 39chan homepage.';
+	$theme['version'] = 'v3';
 	
 	// Theme configuration	
 	$theme['config'] = Array();
@@ -46,22 +46,6 @@
 		'type' => 'text',
 		'default' => 'recent.html',
 		'comment' => '(eg. "recent.html")'
-	);
-	
-	$theme['config'][] = Array(
-		'title' => 'CSS file',
-		'name' => 'css',
-		'type' => 'text',
-		'default' => 'recent.css',
-		'comment' => '(eg. "recent.css")'
-	);
-
-	$theme['config'][] = Array(
-		'title' => 'CSS stylesheet name',
-		'name' => 'basecss',
-		'type' => 'text',
-		'default' => 'recent.css',
-		'comment' => '(eg. "recent.css" - see templates/themes/recent for details)'
 	);
 	
 	// Unique function name for building everything

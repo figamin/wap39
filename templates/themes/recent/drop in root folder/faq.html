@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - 39chan</title>
+    <link rel="stylesheet" href="standard.css">
+    <style>
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+        }
+
+        .faq-answer {
+            padding: 15px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #ececec;
+            background: var(--bg-panel);
+        }
+
+        .faq-answer p {
+            margin-bottom: 12px;
+        }
+
+        .faq-answer p:last-child {
+            margin-bottom: 0;
+        }
+
+        .trip-example {
+            background: #222;
+            border: 1px solid var(--border);
+            padding: 10px;
+            display: inline-block;
+            font-family: monospace;
+            color: var(--pink);
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .trip-label {
+            color: #888;
+            margin-right: 5px;
+        }
+
+        .back-nav {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .highlight-text {
+            color: var(--pink);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-wrapper">
+        
+        <header class="site-header">
+            <div class="logo-container">
+                <a href="index.html"><img src="/static/home/39logo.png" class="header-art"></a>
+            </div>
+
+            <nav class="main-nav">
+                <ul id="navList">
+                    <li><a href="/rules">Rules</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                    <li><a href="https://tcc.39chan.moe/">Downloads</a></li>
+                    <li><a href="/frames">Frames</a></li>
+                    <li><a href="/radio">Radio</a></li>
+                    <li><a href="/linkus">Link Us</a></li>
+                    <li><a href="/all" class="view-all-btn">View All Posts</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="faq-container">
+            
+            <section class="box faq-item">
+                <div class="box-header">Who is this '39chan'?</div>
+                <div class="faq-answer">
+                    <p>39chan (pronounced "Mikuchan") is an anonymous English-language web forum for fans of Vocaloid. Since its initial launch on September 19, 2024, 39chan has grown into a space for casual discussion and has become the birthplace of various creatives, including artists, producers, and even UTAUloid makers. Due to the anonymous and unfiltered nature of the site, 39chan is intended for users aged 18 and older.</p>
+                    <p>We operate similarly to other imageboard websites such as Futaba Channel, 4chan, Uboachan, etc. However, 39chan has a focus on vocal-synth threads and discussions. 39chan aims to be a safe hub for otaku and old-school vocaloid fans without the strict censorship of modern websites. Please familiarize yourself with the rules before posting.</p>
+                </div>
+            </section>
+
+            <section class="box faq-item">
+                <div class="box-header">When was 39chan created?</div>
+                <div class="faq-answer">
+                    <p>An early version of the 39chan concept saw the light of day in 2024 as 'VocaHaven', a phpBB forum created by 'moth' intended as a drama-free website for old-school fans of Vocaloid to talk about their favorite singing synthesizers. However, due to a lack of activity, it would be shut down later the same year.</p>
+                    <p>Around September, a project known as 'Nanachan' entered private testing. This project was originally created as an anonymous imageboard for otaku culture and themes. But due to the oversaturation of imageboards covering such topics, it would later be repurposed into a Vocaloid themed discussion website named "vsqchan" (in reference to the Vocaloid Editor's file format). The site officially launched under the name 39chan on September 19, 2024.</p>
+                </div>
+            </section>
+
+            <section class="box faq-item">
+                <div class="box-header">Why '39'chan?</div>
+                <div class="faq-answer">
+                    <p>39 is one of the ways to spell out Miku in Japanese, with the number 3 being pronounced "Mi" (み) and the number 9 being pronounced Ku (く). Therefore, 39chan is intended to be pronounced 'Mikuchan'.</p>
+                </div>
+            </section>
+
+            <section class="box faq-item">
+                <div class="box-header">Isn't this the same thing as 4chan?</div>
+                <div class="faq-answer">
+                    <p>In some ways, yes - but mostly no. 39chan uses open-source software modeled after 4chan's functionality, but that's where the similarities end. The only real connection is that the site was founded by former users of 4chan's /jp/ board.</p>
+                    <p>We have our own distinct rules, and following them is essential to remain part of the community. Our staff is dedicated to keeping 39chan a comfortable, welcoming space for everyone 18+ who shares an interest in Vocaloid.</p>
+                </div>
+            </section>
+
+            <section class="box faq-item">
+                <div class="box-header">How do I create an account?</div>
+                <div class="faq-answer">
+                    <p>39chan doesn’t require any kind of registration. Just choose a board, type your post, and hit submit. The name field is entirely optional.</p>
+                </div>
+            </section>
+
+            <section class="box faq-item">
+                <div class="box-header">Who owns 39chan?</div>
+                <div class="faq-answer">
+                    <p>The current owner of the site as of 2025 is Puzzle.</p>
+                </div>
+            </section>
+            
+            <section class="box faq-item">
+                <div class="box-header">What's a tripcode and how do I use one?</div>
+                <div class="faq-answer">
+                    <p>A tripcode <span class="highlight-text">(#password)</span> is a basic method of user identification that generates a hashed string visible next to the username. However, it offers limited security and can be easily spoofed.</p>
+                    <p>A secure tripcode <span class="highlight-text">(##password)</span> uses server-side encryption, providing a significantly higher level of protection and ensuring that only the original user can generate the same identifier.</p>
+                    
+                    <div class="trip-example">
+                        <span class="trip-label">Example Name:</span> Robert ## Tripcode
+                    </div>
+                </div>
+            </section>
+
+            <section class="box faq-item">
+                <div class="box-header">Does 39chan have a Discord server / IRC?</div>
+                <div class="faq-answer">
+                    <p>We don't have an official Discord server or IRC. It's not in our plans either.</p>
+                </div>
+            </section>
+
+            <section class="box faq-item">
+                <div class="box-header">Where can I contact you?</div>
+                <div class="faq-answer">
+                    <p>Currently your only way to reach out to staff is via the /meta/ board. Our social media accounts are not owned by 39chan's staff members and are used exclusively for posting news and updates. We are planning on adding a contact form to 39chan.</p>
+                </div>
+            </section>
+
+            <div class="back-nav">
+                <a href="index.html" class="btn-small">« Back to Homepage</a>
+            </div>
+
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <a href="https://x.com/39chanmoe">Twitter</a> &bull; 
+                <a href="https://bsky.app/profile/39chan.moe">Bluesky</a> &bull; 
+                <a href="https://stats.uptimerobot.com/OdWm6iTfcy">Site Status</a> &bull; 
+                <a href="https://stats.uptimerobot.com/OdWm6iTfcy">RSS Feed</a>
+            </div>
+            <p>Powered by vichan | 39chan &copy; 2024-<span id="year"></span></p>
+            <p class="small-text">39chan is not associated with Yamaha, the Vocaloid brand or any of the contents discussed on the site</p>
+        </footer>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

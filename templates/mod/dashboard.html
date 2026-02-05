@@ -112,6 +112,9 @@
 		{% if mod|hasPermission(config.mod.recent) %}
 			<li><a href="?/recent/25">{% trans 'Recent posts' %}</a></li>
 		{% endif %}
+
+			<li><a href="?/statistics">{% trans 'Statistics' %}</a></li>
+
 		{% if mod|hasPermission(config.mod.rebuild) %}
 			<li><a href="?/rebuild">{% trans 'Rebuild' %}</a></li>
 		{% endif %}

@@ -14,17 +14,79 @@
 	{% set meta_subject %}{% if config.thread_subject_in_title and thread.subject %}{{ thread.subject|e }}{% else %}{{ thread.body_nomarkup|remove_modifiers[:256]|e }}{% endif %}{% endset %}
 
 	<meta name="description" content="{{ board.url }} - {{ board.title|e }} - {{ meta_subject }}" />
-	<meta name="twitter:card" value="summary">
+	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="{{ meta_subject }}" />
-	<meta name="twitter:description" content="{{ thread.body_nomarkup|remove_modifiers|e }}" />
-	{% if thread.files.0.thumb %}<meta name="twitter:image" content="{{ config.domain }}/{{ board.uri }}/{{ config.dir.thumb }}{{ thread.files.0.thumb }}" />{% endif %}
+	<meta name="twitter:description" content="{{ thread.body_nomarkup|e }}" />
+	{% if thread.files.0.thumb %}<meta name="twitter:image" content="https://{{ config.domain }}/{{ board.uri }}/{{ config.dir.thumb }}{{ thread.files.0.thumb }}" />{% endif %}
 	<meta property="og:title" content="{{ meta_subject }}" />
 	<meta property="og:type" content="article" />
-	<meta property="og:url" content="{{ config.domain }}/{{ board.uri }}/{{ config.dir.res }}{{ thread.id }}.html" />
-	{% if thread.files.0.thumb %}<meta property="og:image" content="{{ config.domain }}/{{ board.uri }}/{{ config.dir.thumb }}{{ thread.files.0.thumb }}" />{% endif %}
+	<meta property="og:url" content="https://{{ config.domain }}/{{ board.uri }}/{{ config.dir.res }}{{ thread.id }}.html" />
+	{% if thread.files.0.thumb %}<meta property="og:image" content="https://{{ config.domain }}/{{ board.uri }}/{{ config.dir.thumb }}{{ thread.files.0.thumb }}" />{% endif %}
 	<meta property="og:description" content="{{ thread.body_nomarkup|remove_modifiers|e }}" />
 
-	<title>{{ board.url }} - {{ meta_subject }}</title>
+<title>
+    {{ board.url }} - 
+    {% if thread.subject %}
+        {{ thread.subject|e }}
+    {% else %}
+        {% if thread.body|striptags|length > 50 %}
+            {{ thread.body|striptags|slice(0, 50)|e }}...
+        {% else %}
+            {{ thread.body|striptags|e }}
+        {% endif %}
+    {% endif %}
+    - {{ board.title|e }} - 39chan
+</title>
+{# --- SEASONAL HATS LOGIC START --- #}
+    
+    {# 1. Party Hat: Checks if today is September 19th #}
+    {% if "now"|date("m") == "09" and "now"|date("d") == "19" %}
+    <style>
+        .thread > .files a:has(> .post-image) {
+            display: inline-block;
+            position: relative;
+            float: left; 
+            margin-right: 20px;
+        }
+
+        .thread > .files a:has(> .post-image)::before {
+            content: '';
+            background: url(https://39chan.moe/themes/partyhat.gif) no-repeat;
+            position: absolute;
+            top: -80px;  
+            left: 0px; 
+            width: 160px;
+            height: 160px;
+            z-index: 10;
+            pointer-events: none;
+        }
+    </style>
+
+    {# 2. Christmas Hat: Checks if month is December OR date is Jan 1st #}
+    {% elseif "now"|date("m") == "12" and "now"|date("d") <= "25" %}
+    <style>
+        .thread > .files a:has(> .post-image) {
+            display: inline-block;
+            position: relative;
+            float: left; 
+            margin-right: 20px;
+        }
+
+        .thread > .files a:has(> .post-image)::before {
+            content: '';
+            background: url(https://39chan.moe/themes/xmashat.gif) no-repeat;
+            position: absolute;
+            top: -80px;  
+            left: 0px; 
+            width: 160px;
+            height: 160px;
+            z-index: 10;
+            pointer-events: none;
+        }
+    </style>
+    {% endif %}
+    
+    {# --- SEASONAL HATS LOGIC END --- #}
 </head>
 <body class="8chan vichan {% if mod %}is-moderator{% else %}is-not-moderator{% endif %} active-thread" data-stylesheet="{% if config.default_stylesheet.1 != '' %}{{ config.default_stylesheet.1 }}{% else %}default{% endif %}">
 	{{ boardlist.top }}
@@ -46,34 +108,59 @@
 	</header>
 
 	{% include 'attention_bar.html' %}
-
+<hr width="90%">
 	<div class="banner">{% trans %}Posting mode: Reply{% endtrans %} <a class="unimportant" href="{{ return }}">[{% trans %}Return{% endtrans %}]</a> <a class="unimportant" href="#bottom">[{% trans %}Go to bottom {% endtrans %}]</a></div>
 
 	{{ config.ad.top }}
 
 	{% include 'post_form.html' %}
 
+
+<hr style="width: 100%; max-width: 500px;">
+<div id="randomhead">
+</div>
+
 	{% if config.global_message %}<hr /><div class="blotter">{{ config.global_message }}</div>{% endif %}
 	<hr />
+                <form id="searchBox" style="display:inline" action="/search.php">
+                        <span style="margin: 0;">
+                                <input style="padding: 0;" type="text" name="search" placeholder="Search {{ board.title|e }}...">
+                                <input type="hidden" name="board" value="{{ board.uri }}">
+                                <input style="padding: 0;" type="submit" value="Search">
+                        </span>
+                </form>
 	<form name="postcontrols" action="{{ config.post_url }}" method="post">
 		<input type="hidden" name="board" value="{{ board.uri }}" />
 		{% if mod %}<input type="hidden" name="mod" value="1" />{% endif %}
-		
+			<hr id="ti-top">
+		<div id="thread-interactions">
+			<span id="thread-links">
+				<a id="thread-return" href="{{ return }}">[{% trans %}Return{% endtrans %}]</a>
+                		{% if config.catalog_link %}
+					<a id="thread-catalog" href="{{ config.root }}{% if mod %}{{ config.file_mod }}?/{% endif %}{{ board.dir }}{{ config.catalog_link }}">[{% trans %}Catalog{% endtrans %}]</a>
+		                {% endif %}
+				<a id="thread-top" href="#bottom">[{% trans %}Bottom{% endtrans %}]</a>
+			</span>
+		</div>
+<br>	
+				<hr>
+		<div class="clearfix"></div>
+
 		{{ body }}
 		
 		<div id="thread-interactions">
 			<span id="thread-links">
 				<a id="thread-return" href="{{ return }}">[{% trans %}Return{% endtrans %}]</a>
-				<a id="thread-top" href="#top">[{% trans %}Go to top{% endtrans %}]</a>
                 		{% if config.catalog_link %}
-					<a id="thread-catalog" href="{{ config.root }}{% if mod %}{{ config.file_mod }}?/{% endif %}{{ board.dir }}{{ config.catalog_link }}">{% trans %}Catalog{% endtrans %}</a>
+					<a id="thread-catalog" href="{{ config.root }}{% if mod %}{{ config.file_mod }}?/{% endif %}{{ board.dir }}{{ config.catalog_link }}">[{% trans %}Catalog{% endtrans %}]</a>
 		                {% endif %}
+				<a id="thread-top" href="#top">[{% trans %}Top{% endtrans %}]</a>
 			</span>
 			
 			<span id="thread-quick-reply">
 				<a id="link-quick-reply" href="#">[{% trans %}Post a Reply{% endtrans %}]</a>
 			</span>
-			
+			<br><hr>
 			{% include 'report_delete.html' %}
 		</div>
 		

@@ -1,0 +1,85 @@
+body {
+    background: #fbda4f;
+    color: #000;
+    font-family: arial, helvetica, sans-serif;
+    font-size: 9pt;
+    margin: 0 20px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 495px;
+    height: 279px;
+    background-image: url('img/yukichan.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+@media only screen and (max-width: 500px) {
+  img.banner, img.board_image {
+  width: 300px !important;
+  height: 120px !important;
+}
+}
+
+div.boardlist {
+    color: #000;
+    font-weight: bold;
+    font-size: 10pt;
+}
+
+div.pages {
+    color: #000;
+    background: #f7c700;
+    display: inline-block;
+    padding: 8px;
+    margin: 8px 0 4px 0;
+    border-right: 1px solid #ff9300;
+    border-bottom: 1px solid #ff9300;
+}
+
+a,
+a:visited {
+    text-decoration: underline;
+    color: #690000;
+}
+
+div.thread {
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+div.post.reply {
+    background: #ffeead;
+    margin: 0.2em 4px;
+    padding: 0.2em 0.3em 0.5em 0.6em;
+    border-width: 1px;
+    border-color: #ff9300;
+    display: inline-block;
+    max-width: 94% !important;
+}
+
+div.post.reply.highlighted {
+    background: #ffc790;
+}
+
+.intro span.name {
+    color: #b30000;
+    font-weight: 100;
+}
+
+hr {
+    border-top: 1px solid #202020;
+}
+
+form table tr th {
+    background: #ff4c4c;
+}

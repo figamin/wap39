@@ -1,0 +1,115 @@
+body{
+    background: #e4e4f9 url('img/fade-purple.png') repeat-x 50% 0%;
+}
+
+
+
+a{
+    color: #004758;
+}
+
+a:hover{
+    color: #007367;
+}
+
+header h1{
+    letter-spacing: -0px;
+    font-size: 26px;
+}
+
+header div.subtitle{
+    font-size: 15px;
+}
+
+header div.subtitle, h1 {
+    color: #452981;
+    font-family: Tahoma;
+}
+
+.intro span.name {
+    color: #452981;
+}
+
+div.post.reply {
+    background: #c9c4ea;
+    border-color: #a590ce;
+}
+
+div.post.reply.highlighted {
+    background: #b8b1e3;
+    border-color: #b8b1e3;
+}
+
+div.post.reply div.body a {
+    color: #a10705;
+}
+
+div.pages {
+    color: #34345C;
+    background: #c9c4ea;
+    border-color: #a590ce;
+}
+
+div.pages a{
+    color: #34345C;
+}
+
+div.pages a:hover{
+    color: red;
+}
+
+span.omitted {
+    color: #000;
+    font-size: 11px;
+}
+
+#thread-links a:hover{
+    color: red;
+}
+
+form table tr th {
+    background: #a590ce;
+    padding-left: 0.25em;
+    padding-right: 1em;
+}
+
+input[type="text"], input[type="password"], textarea {
+    border: 1px solid #000;
+}
+
+#email_selectbox{
+        border: 1px solid #000;
+}
+
+div.boardlist {
+    color: #34345C;
+}
+
+div.boardlist a{
+    color: #34345C;
+}
+
+div.boardlist a:hover{
+    color: red;
+}
+
+img.banner, img.board_image {
+    border: 3px #34345C double;
+    border-radius: 8px;
+}
+
+div.ban {
+    border: 1px solid #a590ce;
+}
+
+div.ban h2 {
+    background: #a590ce;
+}
+
+.intro span.subject {
+    color: #000;
+}
+
+span.quote {
+    color: #206b00;
+}

@@ -1,0 +1,160 @@
+body {
+  background: #fad1d1 url('img/fade-ritsu.png') repeat-x 50% 0%;
+  color: #330000;
+  font-family: Tahoma;
+}
+
+div.boardlist {
+  color: #790000;
+  padding: 5px;
+  text-align: center;
+  text-decoration: none;
+}
+
+div.banner {
+  background-color: #a00101;
+  font-size: 11pt;
+  padding: 5px;
+  font-weight: bold;
+  text-align: center;
+  margin: 1em 0;
+}
+
+.desktop-style div.boardlist:nth-child(1) {
+  text-shadow: #ab5050 1px 1px 1px, #dcb5b5 -1px -1px 1px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0);
+  border-bottom: 0;
+  background: inherit;
+}
+
+.category {
+  background: #490000;
+  border: 1px solid white;
+  color: white;
+}
+
+li{
+    font-size: 13px;
+}
+
+span.quote {
+  color: #195100;
+}
+
+form table tr th {
+  background-color: #da7660;
+  color: #790000;
+  font-weight: 700;
+  border: 1px solid #790000;
+  padding: 0 5px;
+  font-size: 10pt;
+}
+
+form {
+  margin-bottom: 0px;
+}
+
+header{
+    margin-bottom: 10px;
+}
+img.banner, img.board_image {
+  display: block;
+  border: 1px solid #ca5050;
+  border-radius: 5px;
+  margin: 10px auto 0 auto;
+}
+
+hr{
+    border-top: 1px solid #d48181;
+}
+
+div.blotter {
+  color: #790000;
+  font-weight: bold;
+  text-align: center;
+}
+
+header h1 {
+  color: #790000;
+  font-family: Tahoma;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+header div.subtitle, h1 {
+  color: #790000;
+  font-family: Tahoma;
+}
+
+header div.subtitle{
+  margin-bottom: 10px;
+}
+
+a, a:visited {
+  text-decoration: underline;
+  color: #a40000;
+}
+
+a:hover {
+  color: #ff6537;
+}
+
+div.post.reply {
+  background: #ffeee6;
+  border-width: 2px;
+  border-color: #ffa1a1;
+}
+
+div.pages {
+  color: #790000;
+  background: #ffeee6;
+  border-right: 2px solid #ffa1a1;
+  border-bottom: 2px solid #ffa1a1;
+}
+
+div.pages a.selected {
+  color: #790000;
+  font-weight: bolder;
+}
+
+div.boardlist.bottom {
+  margin-top: 10px;
+  text-align: center;
+  clear: both;
+}
+
+.intro span.subject {
+  color: #990a00;
+  font-weight: bold;
+}
+
+.theme-catalog div.threads {
+  padding: 25px;
+}
+
+.theme-catalog div.thread {
+  text-align: center;
+  font-weight: normal;
+  margin: 5px;
+  border: 1px solid #790000;
+}
+
+.theme-catalog div.thread:hover {
+  background: #eaacac;
+  transition: 0.2s;
+  border: 1px solid #790000;
+}
+
+div.post.reply.highlighted {
+  background: #fff1c1;
+}
+
+div.ban{
+    border: 1px solid #330000;
+}
+
+div.ban h2 {
+  background: #bf6868;
+  color: #fff;
+  font-size: 12pt;
+}

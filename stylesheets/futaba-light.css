@@ -1,5 +1,9 @@
 /* +piwnichan style, based on futaba.css of Tinyboard */
 
+form table tr th {
+  border: none;
+}
+
 body {
 	background: #FFF0DF;
 	color: #800000;

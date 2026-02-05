@@ -1,0 +1,80 @@
+body{
+    background: #EEEEEE none;
+    color: #333;
+    font-family: arial, helvetica, sans-serif;
+}
+
+a, a:visited {
+    color: #FF6600 !important;
+}
+
+.intro span.subject {
+    color: #111;
+}
+
+.intro span.name {
+    color: #004A99;
+}
+
+header div.subtitle, h1 {
+    color: #004A99;
+}
+
+div.post.reply {
+    background-color: #DDD;
+    border: 1px solid #CCC;
+}
+
+div.post.reply.highlighted{
+    background: #CCC;
+    border: 1px solid #CCC;
+}
+
+div.banner {
+    background-color: #DDD;
+    color: #333;
+}
+
+hr{
+    border: none;
+    border-top: 1px solid #CCC;
+    height: 0;
+}
+
+form table tr th {
+    background-color: #DDD;
+    border: 1px solid #CCC;
+    padding: 0 5px;
+}
+
+.theme-catalog div.thread:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+h1{
+    color: #004A99;
+    font-family: Tahoma, sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: -2px;
+    margin-top: 0px;
+}
+
+div.ban h2 {
+    background: #d7d7d7;
+    color: #333;
+}
+
+div.ban {
+    border: 1px solid #d7d7d7;
+    color: #333;
+}
+
+div.pages {
+    background: #DDD;
+    border: 1px solid #CCC;
+}
+
+img.banner, img.board_image {
+    border: 1px solid #000;
+}

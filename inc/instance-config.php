@@ -18,6 +18,6 @@
 	$config['db']['database']	= '';
 	
 	//$config['root']				= '/';
-	
+	@include('inc/auth.php');
 	@include('inc/secrets.php');
 ?>

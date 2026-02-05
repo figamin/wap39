@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rules - 39chan</title>
+    <link rel="stylesheet" href="standard.css">
+    <style>
+        .rules-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .rule-item {
+            display: flex;
+            background: var(--bg-panel);
+            padding: 15px;
+            transition: background 0.2s;
+        }
+
+        .rule-item:hover {
+            background: #1d1d1d;
+        }
+
+        .rule-id {
+            color: var(--pink);
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 14px;
+            min-width: 45px;
+            user-select: none;
+        }
+
+        .rule-content {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #ececec;
+        }
+
+        .board-rules-section {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .board-rule-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--pink);
+        }
+
+        .board-tag {
+            background: #222;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .board-tag span { color: var(--pink); }
+
+        .board-instr {
+            padding: 12px;
+            list-style: none;
+        }
+
+        .board-instr li {
+            font-size: 11px;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+            color: var(--text-dim);
+        }
+
+        .board-instr li::before {
+            content: "•";
+            color: var(--pink);
+            position: absolute;
+            left: 0;
+        }
+
+        .back-nav {
+            text-align: center;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-wrapper">
+        
+        <header class="site-header">
+            <div class="logo-container">
+                <a href="index.html"><img src="/static/home/39logo.png" class="header-art"></a>
+            </div>
+
+            <nav class="main-nav">
+                <ul id="navList">
+                    <li><a href="/rules">Rules</a></li>
+                    <li><a href="/faq">FAQ</a></li>
+                    <li><a href="https://tcc.39chan.moe/">Downloads</a></li>
+                    <li><a href="/frames">Frames</a></li>
+                    <li><a href="/radio">Radio</a></li>
+                    <li><a href="/linkus">Link Us</a></li>
+                    <li><a href="/all" class="view-all-btn">View All Posts</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="box">
+                <div class="box-header">Global Rules</div>
+                <div class="rules-grid">
+                    <div class="rule-item">
+                        <div class="rule-id">01</div>
+                        <div class="rule-content">You will not upload, post, discuss, request, or link to anything that violates local or United States law.</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">02</div>
+                        <div class="rule-content">You will immediately cease and not continue to access the site if you are under the age of 18.</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">03</div>
+                        <div class="rule-content">You will not create low quality troll threads / posts or participate in behavior that might annoy other users (such as intentionally starting flamewars).</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">04</div>
+                        <div class="rule-content">You will not post or request personal information ("dox") or calls to invasion ("raids").</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">05</div>
+                        <div class="rule-content">You will not spam / flood the boards. In case of accidental double-posting, please delete one of your cloned posts.</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">06</div>
+                        <div class="rule-content">You will not encourage self-harm or any type of behavior which could potentially put lives at risk.</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">07</div>
+                        <div class="rule-content">Treating fictional characters as living human beings is considered trolling by our standards, do not do it.</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">08</div>
+                        <div class="rule-content">Do not post gore, real life pornography, or any type of suggestive / grotesque content involving real human beings.</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">09</div>
+                        <div class="rule-content">Do not sign your posts with a name, avatar or signature as you would on a vBulletin based forum.</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">10</div>
+                        <div class="rule-content">Do not advertise on our website (this rule applies to Discord servers as well).</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">11</div>
+                        <div class="rule-content">Do not post information that may reveal your own or somebody's real identity.</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">12</div>
+                        <div class="rule-content">Hate speech and controversial/divisive topics (politics, religion, racism, etc) are completely prohibited. We are a hobby discussion website, not Twitter.</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">13</div>
+                        <div class="rule-content">Refrain from posting bottom-of-the-barrel imageboard spam content (slang, pepes, jaks, etc). You will be permabanned without the possibility to appeal.</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">14</div>
+                        <div class="rule-content">Do not attack or harass people in the Vocaloid community.</div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-id">15</div>
+                        <div class="rule-content">By using 39chan you acknowledge that 39chan and its team are not responsible for any of the content posted by users.</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="board-rules-section">
+                
+                <article class="board-rule-card">
+                    <div class="board-tag">/leek/ <span>Vocaloid <Lounge></Lounge></span></div>
+                    <ul class="board-instr">
+                        <li>All threads and posts created in this board should relate to Vocaloid, Synthesizer V, UTAU, and/or other vocal synthesizers.</li>
+                        <li>Character threads must contain relevant information: music, news, original content, etc. Do not use /leek/ to dump images of a character, that's what /c/ is for.</li>
+                        <li>Do not create threads or posts about ongoing drama or gossip involving members of the Vocaloid community.</li>
+                        <li>Pornographic content (including drawings) is completely prohibited. However, we do allow the discussion of suggestive/sexual topics and non-nude Ecchi images so long as they are spoilered.</li>
+                    </ul>
+                </article>
+
+                <article class="board-rule-card">
+                    <div class="board-tag">/mmd/ <span>MikuMikuDance</span></div>
+                    <ul class="board-instr">
+                        <li>The /mmd/ board exists to discuss MikuMikuDance and other related 3DCG software such as Blender, Maya, Source Filmmaker, Koikatsu, etc. Keep threads on-topic.</li>
+                    </ul>
+                </article>
+
+                <article class="board-rule-card">
+                    <div class="board-tag">/live/ <span>Vocaloid Live Events</span></div>
+                    <ul class="board-instr">
+                        <li>Global Rules 1, 4 and 8 will be strictly enforced.</li>
+                    </ul>
+                </article>
+
+                <article class="board-rule-card">
+                    <div class="board-tag">/o/ <span>Art / Oekaki</span></div>
+                    <ul class="board-instr">
+                        <li>Do not upload low quality artwork generated with artificial intelligence.</li>
+                    </ul>
+                </article>
+
+                <article class="board-rule-card">
+                    <div class="board-tag">/c/ <span>Vocaloid/Cute</span></div>
+                    <ul class="board-instr">
+                        <li>Images should be cute ("moe") in nature.</li>
+                        <li>Hentai artwork is strictly prohibited on this board. Ecchi is allowed, but we suggest spoilering.</li>
+                        <li>Do not upload low quality artwork generated with artificial intelligence.</li>
+                        <li>Do not dump real-life images of cosplayers on this board.</li>
+                    </ul>
+                </article>
+
+                <article class="board-rule-card">
+                    <div class="board-tag">/j/ <span>Japanese Culture</span></div>
+                    <ul class="board-instr">
+                        <li>Keep all content on this board on-topic.</li>
+                        <li>Global Rule 12 is strictly enforced.</li>
+                    </ul>
+                </article>
+
+                <article class="board-rule-card">
+                    <div class="board-tag">/meta/ <span>Site Discussion</span></div>
+                    <ul class="board-instr">
+                        <li>You may only discuss issues related to 39chan on this board.</li>
+                    </ul>
+                </article>
+
+            </div>
+
+            <div class="back-nav">
+                <a href="index.html" class="btn-small">« Back to Homepage</a>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <a href="https://x.com/39chanmoe">Twitter</a> &bull; 
+                <a href="https://bsky.app/profile/39chan.moe">Bluesky</a> &bull; 
+                <a href="https://stats.uptimerobot.com/OdWm6iTfcy">Site Status</a> &bull; 
+                <a href="https://stats.uptimerobot.com/OdWm6iTfcy">RSS Feed</a>
+            </div>
+            <p>Powered by vichan | 39chan &copy; 2024-<span id="year"></span></p>
+            <p class="small-text">39chan is not associated with Yamaha, the Vocaloid brand or any of the contents discussed on the site<br>
+All trademarks and copyrights on this page are owned by their respective parties. Images uploaded are the responsibility of the Poster. Comments are owned by the Poster.</p>
+        </footer>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

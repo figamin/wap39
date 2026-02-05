@@ -1,0 +1,95 @@
+body{
+    background: #fdd9ff;
+    color: #440149;
+    font-family: 'Serif';
+}
+
+@media only screen and (max-width: 500px) {
+  img.banner, img.board_image {
+  width: 300px !important;
+  height: 120px !important;
+}
+}
+
+a, a:visited {
+  color: #b10089;
+}
+
+img.board_image {
+  display: block;
+  border: 1px solid #440149;
+  margin: 25px auto 0 auto;
+}
+
+header div.subtitle{
+  font-size: 14px;
+}
+
+header div.subtitle, h1 {
+  font-family: 'Serif';
+  color: #440149;
+  padding: 5px;
+  text-align: center;
+}
+span.omitted {
+  color: #2b2b2b;
+}
+
+.intro{
+  font-size: 15px;
+}
+
+.intro span.subject {
+  color: #550052;
+}
+
+.intro span.name {
+  color: #e25dc8;
+}
+
+span.quote {
+  color: #8f0031;
+}
+
+div.post div.body{
+    font-size: 15px;
+}
+
+div.post.reply {
+  font-size: 15px;
+  background: #ffe6ff;
+  margin: 0.2em 10px;
+  padding: 0.5em 1em 1em;
+  border: 1px solid #a0189a;
+  border-left: 5px solid #a0189a;
+  display: inline-block;
+  max-width: 94% !important;
+}
+
+div.pages {
+  color: #440149;
+  background: #ffe6ff;
+  display: inline-block;
+  padding: 8px;
+  margin: 8px 0 4px 0;
+  border: 1px solid #a0189a;
+}
+
+form table tr th {
+  background: #d888ee;
+}
+
+div.ban h2 {
+  background: #cc88ee;
+  color: #fff;
+}
+
+div.ban {
+  background: white;
+  border: 1px solid #cc88ee;
+  max-width: 800px;
+}
+
+hr {
+  border-top: 1px solid #b1398c;
+}

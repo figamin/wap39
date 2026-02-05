@@ -26,7 +26,59 @@
 	<meta property="og:type" content="article" />
 	<meta property="og:image" content="{{ config.domain }}/{{ config.logo }}" />
 	<meta property="og:description" content="{{ meta_subject }}" />
-	<title>{{ board.url }} - {{ board.title|e }}</title>
+
+	<title>{{ board.url }} - {{ board.title|e }} - 39chan</title>
+
+{# --- SEASONAL HATS LOGIC START --- #}
+    
+    {# 1. Party Hat: Checks if today is September 19th #}
+    {% if "now"|date("m") == "09" and "now"|date("d") == "19" %}
+    <style>
+        .thread > .files a:has(> .post-image) {
+            display: inline-block;
+            position: relative;
+            float: left; 
+            margin-right: 20px;
+        }
+
+        .thread > .files a:has(> .post-image)::before {
+            content: '';
+            background: url(https://39chan.moe/themes/partyhat.gif) no-repeat;
+            position: absolute;
+            top: -80px;  
+            left: 0px; 
+            width: 160px;
+            height: 160px;
+            z-index: 10;
+            pointer-events: none;
+        }
+    </style>
+
+    {# 2. Christmas Hat: Checks if month is December OR date is Jan 1st #}
+    {% elseif "now"|date("m") == "12" and "now"|date("d") <= "25" %}
+    <style>
+        .thread > .files a:has(> .post-image) {
+            display: inline-block;
+            position: relative;
+            float: left; 
+            margin-right: 20px;
+        }
+
+        .thread > .files a:has(> .post-image)::before {
+            content: '';
+            background: url(https://39chan.moe/themes/xmashat.gif) no-repeat;
+            position: absolute;
+            top: -80px;  
+            left: 0px; 
+            width: 160px;
+            height: 160px;
+            z-index: 10;
+            pointer-events: none;
+        }
+    </style>
+    {% endif %}
+    
+    {# --- SEASONAL HATS LOGIC END --- #}
 </head>
 <body class="8chan vichan {% if mod %}is-moderator{% else %}is-not-moderator{% endif %} active-{% if not no_post_form %}index{% else %}ukko{% endif %}" data-stylesheet="{% if config.default_stylesheet.1 != '' %}{{ config.default_stylesheet.1 }}{% else %}default{% endif %}">
 	{{ boardlist.top }}
@@ -46,6 +98,7 @@
 			{% endif %}
 			{% if mod %}<p><a href="?/">{% trans %}Return to dashboard{% endtrans %}</a></p>{% endif %}
 		</div>
+		<hr width="90%">
 	</header>
 
 	{% include 'attention_bar.html' %}
@@ -66,18 +119,24 @@
 			{{ btn.next }}
 		</div>
 	{% endif %}
+	
+<hr style="width: 100%; max-width: 500px;">
+<div id="randomhead">
+</div>
+
+
 
 	{% if config.global_message %}<hr /><div class="blotter">{{ config.global_message }}</div>{% endif %}
 	<hr />
 	{% if config.board_search %}
 	<!-- Start Search Form -->
-        	<form style="display:inline" action="/search.php">
-                	<p style="margin: 10px;">
-                    		<input type="text" name="search" placeholder="{{ board.uri }} search">
-                    		<input type="hidden" name="board" value="{{ board.uri }}">
-                    		<input type="submit" value="Search">
-                	</p>
-        	</form>
+        	                <form id="searchBox" style="display:inline" action="/search.php">
+                        <span style="margin: 0;">
+                                <input style="padding: 0;" type="text" name="search" placeholder="Search {{ board.title|e }}...">
+                                <input type="hidden" name="board" value="{{ board.uri }}">
+                                <input style="padding: 0;" type="submit" value="Search">
+                        </span>
+                </form>
     	<!-- End Search Form -->
     	{% endif %}
 	<form name="postcontrols" action="{{ config.post_url }}" method="post">

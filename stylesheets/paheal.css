@@ -1,0 +1,152 @@
+body {
+  background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPBAMAAADJ+Ih5AAAAFVBMVEV8und+uXeo5aKo5qOq5aOr46Ks5KN5+6UZAAAAN0lEQVQImWNIc2FLcUhzYWBIczRLEU5zNGBwEQlxdHURCWBwdEkRcXN0SWBgVkswSgMSDDRTDADa2B2AhUf94AAAAABJRU5ErkJggg==');
+  color: black;
+}
+
+form table tr th{
+    text-align: center;
+    background: #9CD493;
+    border: 1px solid #7EB977;
+    padding: 0.4px;
+}
+
+a, a:visited{
+    color: blue;
+    text-decoration: none !important;
+    font-weight: bold;
+}
+
+div.post.reply div.body a {
+    color: blue;
+    text-decoration: none;
+}
+
+a:hover{
+    color: blue;
+    text-decoration: underline !important;
+}
+
+hr{
+  display: block;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  margin-left: auto;
+  margin-right: auto;
+  border-style: inset;
+  border-width: 1px;
+}
+
+header h1{
+    color: black;
+}
+
+div.subtitle{
+    color: black !important;
+}
+
+div.banner{
+    background: #ACE4A3;
+    margin: 8px;
+    border: 1px solid #7EB977;
+    padding: 8px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    color: black;
+}
+
+div.blotter{
+    background: #ACE4A3;
+    margin: 8px;
+    border: 1px solid #7EB977;
+    padding: 8px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    color: red;
+}
+
+div.banner a{
+color: blue;
+    font-size: 14px;
+}
+
+div.banner a:hover{
+color: blue;
+}
+
+div.boardlist{
+    color: black;
+    box-shadow: none !important;
+    border-bottom: none !important;
+}
+
+div.boardlist a{
+    text-decoration: none;
+}
+
+div.boardlist a:hover{
+    color: black;
+    text-decoration: none !important;
+}
+
+div.post.reply{
+    background: #ACE4A3;
+    border: 1px solid #7EB977;
+    font-size: 14px;
+}
+
+.intro{
+    font-size: 14px;
+}
+
+.intro span.subject {
+    color: black;
+}
+
+.intro span.name{
+    color: blue;
+}
+
+.intro span.trip{
+    color: blue;
+}
+
+span.quote {
+    color: #075c00;
+}
+
+span.mikutext {
+    color: #074941;
+}
+
+span.omitted {
+    color: black;
+}
+
+.intro a.post_no{
+    font-weight: normal;
+}
+
+
+.theme-catalog div.thread {
+    font-size: 12px;
+    max-height: 200px;
+    background: none;
+    border: none;
+}
+
+.theme-catalog div.thread:hover {
+    border: 2px dotted blue;
+    background: none;
+}
+
+img.banner, img.board_image {
+    border: 1px solid black;
+}
+
+div.pages {
+    background: #ACE4A3;
+    border: 1px solid #7EB977;
+    color: black;
+}

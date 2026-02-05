@@ -6,6 +6,10 @@ body {
 	background: #D2FFEE url('img/fade-miku.png') top repeat-x;
 }
 
+form table tr th {
+  border: none;
+}
+
 a:link, a:visited {
 	text-decoration: none;
 	color: #00637B;

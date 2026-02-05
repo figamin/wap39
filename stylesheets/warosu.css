@@ -1,0 +1,136 @@
+body{
+    color: #002200;
+    font-family: Times New Roman;
+    background: #eefff2;
+    font-size: 12pt;
+}
+
+a{
+    color:#34345c;
+}
+
+a:hover{
+    color:#dd0000;
+}
+
+form table tr th {
+  border: none;
+}
+
+div.post.reply div.body a {
+  color: #34345c;
+}
+
+div.post.reply {
+  background: #d6f0da;
+  border: 0;
+}
+
+div.blotter{
+    background: #d6f0da;
+    color: #002200;
+    font-weight: normal;
+    text-align: left;
+    padding: 0.3em;
+    margin: 0.3em 0.3em 0.3em 0;
+}
+
+table{
+    background: #cce1cf;
+    padding: 1px;
+}
+
+form table tr th {
+  background: #98c1a9;
+}
+
+div.ban p{
+  font-size: 11pt;
+}
+
+div.ban {
+  background: white;
+  border: 1px solid #98c1a9;
+}
+
+div.ban h2 {
+  background: #98c1a9;
+}
+
+.unimportant * {
+  font-size: 13px;
+}
+
+img.board_image {
+  display: none;
+}
+
+hr{
+    border: 1px solid #555555;
+}
+
+header h1{
+    margin: 0.1em;
+    color: #002200;
+    font: bold 2em Verdana, Tahoma, sans-serif;
+    text-align: left;
+    letter-spacing: 0.5px;
+}
+
+header div.subtitle{
+    margin: 0;
+    color: #002200;
+    font-family: Times New Roman;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+header div.subtitle a{
+    font-weight: bold;
+}
+
+div.boardlist {
+  color: #002200;
+  margin:2px;
+  font-size: 11pt;
+}
+
+div.pages {
+  color: #002200;
+  background: #d6f0da;
+  display: inline-block;
+  border:0;
+}
+
+div.pages a.selected {
+  color: #002200;
+  font-weight: bolder;
+}
+
+.unimportant{
+    font-size: 13px;
+}
+
+div.banner {
+  background: none;
+  color: #002200;
+}
+
+div.banner a{
+    color:#34345c;
+    font-size: 15px;
+}
+
+.intro span.subject {
+  color: #0F0C5D;
+  font-weight: bold;
+  font-size: 14pt;
+}
+
+.desktop-style div.boardlist:nth-child(1) {
+  box-shadow: none;
+  margin: 4px;
+  padding: 0;
+  border-bottom: 0;
+  position: absolute;
+}

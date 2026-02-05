@@ -1,0 +1,288 @@
+body {
+  background: #e1fffd url('img/fade-miku.png') repeat-x 50% 0%;
+  color: #137a7f;
+  font-family: Tahoma;
+  font-size: 9pt;
+  margin: 0px 20px;
+  padding-left: 0px;
+  padding-right: 0px;
+  cursor: url('img/hachune-cursor.ico'),auto;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 220px;
+  height: 180px;
+  background-image: url('img/miku2.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@media only screen and (max-width: 500px) {
+  img.banner, img.board_image {
+  width: 300px !important;
+  height: 120px !important;
+}
+}
+
+button {
+    background: #93e3d5;
+    border: 1px solid #137a7f;
+    color: #003d40;
+    border-radius: 5px;
+}
+
+button:hover{
+    background: #88ffeb;
+}
+
+span.mikutext {
+    color:#0024ff;
+    text-shadow: none;
+}
+
+.box-wrap h1{
+    font-family: consolas;
+}
+
+input.delete {
+  float: left;
+  margin: 1px 6px 0 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 10px;
+  border: 1px solid #00a0b1;
+  background-color: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+}
+
+input.delete::after {
+  content: "Select this post";
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: none;
+}
+
+input.delete:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+input.delete:checked {
+  background-color: #00a0b1;
+  border-color: #00a0b1;
+}
+
+
+input[type="text"], textarea {
+  background: #fff;
+  border: 1px solid #137a7f;
+  border-radius:5px;
+}
+
+input[type="button"], input[type="submit"] {
+  background: #93e3d5;
+  border: 1px solid #137a7f;
+  color:#003d40;
+  border-radius:5px;
+}
+
+input[type="button"]:hover, input[type="submit"]:hover {
+  background: #88ffeb;
+    cursor:pointer;
+}
+
+.dropzone {
+  background: none;
+}
+
+.dropzone .file-hint {
+  color: rgb(0,75,90);
+  border: 1px solid rgb(0,75,90);
+}
+
+/*This part is for 4chanX*/
+:root.highlight-you .quotesYou.reply {
+  border-left: 3px solid rgba(221, 0, 166, 0.8) !important;
+}
+:root.highlight-own .yourPost.reply {
+  border-left: 3px dashed rgba(221, 0, 166, 0.8) !important;
+}
+
+
+div.blotter {
+  color: #e12885;
+}
+
+div.ban {
+  border: 1px solid #00a590;
+  max-width: 700px;
+}
+
+div.ban h2 {
+  background: #00a590;
+  color: #fff;
+  font-size: 11pt;
+}
+
+img.banner, img.board_image {
+  display: block;
+  border: 3px double #137a7f;
+  border-radius: 5px;
+  margin: 20px auto 0 auto;
+}
+
+.desktop-style div.boardlist:nth-child(1) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin-top: 0;
+  z-index: 30;
+  box-shadow: 0 0px 0px rgba(0,0,0,0);
+  border-bottom: 0;
+  background: inherit;
+}
+
+div.boardlist {
+  padding:5px;
+  font-weight: bold;
+  color: #008b88;
+  font-size: 8.5pt;
+  text-align: left;
+  font-family: arial;
+}
+
+fieldset{
+    border: 1px solid #008b88;
+}
+
+a {
+  color: #008b88;
+}
+
+a:hover {
+  color: #005760 !important;
+}
+
+a:visited {
+  text-decoration: underline;
+  color: #008b88;
+}
+
+div.post.reply div.body a {
+  color: #e12885;
+}
+
+header h1{
+   font-family: consolas;
+   font-size: 28px;
+}
+
+header div.subtitle {
+  margin-bottom: 10px;
+}
+
+hr{
+    border-top: 2px dotted #86cecb;
+}
+
+header div.subtitle, h1 {
+  color: #e12885;
+  text-shadow: #00ffa3 1px 1px 1px;
+  text-align: center;
+}
+
+.intro span.name {
+  color: #e12885;
+  font-weight: bold;
+}
+
+span.trip {
+  color: #e12885;
+}
+
+.intro span.subject {
+  color: #00a0b1;
+  font-weight: 800;
+}
+
+span.quote {
+  color: #00640e;
+}
+
+form table tr th {
+  background: #befff9;
+  border-radius: 3px;
+  border: 1px solid #137a7f;
+  padding: 0 5px;
+}
+
+div.banner {
+  background-color: #e12885;
+  font-size: 12pt;
+  font-weight: bold;
+  text-align: center;
+  padding: 5px;
+  border-radius:10px;
+  margin: 20px auto;
+  width:200px;
+}
+
+div.post.reply {
+  background: #befff9;
+  border: 1px solid #137a7f;
+}
+
+div.post.reply.highlighted {
+  background: #e4fffe;
+}
+
+div.pages {
+  color: #137a7f;
+  background: #befff9;
+  display: inline-block;
+  padding: 10px;
+  border: 1px solid #137a7f;
+  border-radius: 10px;
+  box-shadow: 0px 0px 18px -10px rgba(28,55,62,0.75);
+}
+
+div.pages a.selected {
+  color: #e12885;
+  font-weight: bolder;
+}
+
+.theme-catalog div.thread {
+  font-size: 13px;
+  border-color: #96e8dd;
+  margin: 4px;
+}
+
+.theme-catalog div.thread:hover {
+  transition: 0.2s;
+  color: #003835;
+  background: #e7fffb;
+  border-color: #00ffc0;
+}

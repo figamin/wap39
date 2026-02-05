@@ -1,0 +1,268 @@
+body{
+    font-size: 8pt;
+    color: #fff;
+    background: #0f111a;
+}
+
+header h1 {
+  color: #fff;
+  text-align: center;
+  font-size: 18pt;
+  font-family: sans-serif;
+  letter-spacing: 0;
+}
+
+header div.subtitle, h1 {
+  color: #fe0075;
+  text-align: center;
+}
+
+.theme-catalog div.thread:hover {
+  background: #252c52;
+  border-color: #fff;
+}
+
+div.ban h2 {
+  background: #191d34;
+  color: #fff;
+}
+
+div.ban {
+  background: #111423;
+  border: 1px solid #393f5e;
+}
+
+input[type="button"], input[type="submit"] {
+  background: #191d34;
+  border: 1px solid #393f5e;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+input[type="text"], textarea {
+  color: #fff;
+  background: #0f111a;
+  border: 1px solid #393f5e;
+  border-radius: 5px;
+}
+
+input#spoiler {
+  margin: 0px 0px 0px 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+  border: 1px solid #c0b8f5;
+  background: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+}
+
+input.delete {
+  float: left;
+  margin: 1px 6px 0 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 10px;
+  border: 1px solid #c0b8f5;
+  background: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+}
+
+input.delete::after {
+  content: "Select this post";
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #191d34;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: none;
+}
+
+input.delete:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+input#spoiler:checked {
+  background-color: #ffffff;
+  border-color: #fff;
+}
+
+input.delete:checked {
+  background-color: #ffffff;
+  border-color: #fff;
+}
+
+div.boardlist {
+  color: #fff;
+  font-size: 8pt;
+  padding: 5px;
+}
+
+div.banner {
+  margin: 20px auto;
+  background-color: #191d34;
+  font-size: 14pt;
+  padding: 10px;
+  width: 200px;
+  border: 1px solid #393f5e;
+  border-radius: 20px;
+}
+
+form table tr th {
+  background: #191d34;
+  border: 1px solid #393f5e;
+    
+}
+
+.desktop-style div.boardlist:nth-child(1) {
+  box-shadow: 0;
+  border-bottom: 1px solid #fff;
+  background: inherit;
+}
+
+span.quote {
+  color: #7a6dfd;
+}
+
+a, a:visited {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+a:hover{
+    color: #7a6dfd !important;
+}
+
+img.banner, img.board_image {
+  border: none;
+  margin: 20px auto 20px auto;
+    border-radius: 10px;
+}
+
+div.post.reply {
+  background: #191d34;
+  box-shadow: 1px 2px 6px -1px rgba(0,0,0,0.2);
+  margin: 5px;
+  padding: 10px 15px;
+  border: 1px solid #393f5e;
+  border-radius: 15px;
+  transition: .2s;
+}
+
+div.post.reply:hover {
+  transition: .2s;
+  background: #0e101c;
+}
+
+div.post.reply.highlighted {
+  background: #0e101c;
+  border-color: #fff;
+}
+
+.files img{
+    border-radius: 20px;
+}
+
+.intro span.name {
+  color: #ffffff;
+  font-size: 13.4px;
+}
+
+.intro span.subject {
+  color: #00ddff;
+  font-size: 13.4px;
+}
+
+div.post.reply div.body a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13.4px;
+  font-weight: bold;
+}
+
+.theme-catalog div.thread {
+  background: rgba(34,25,94,0.12);
+  border: 2px solid rgba(85,97,200,0.34);
+}
+
+div.pages {
+  color: #fff;
+  background: inherit;
+  border: 1px solid #393f5e;
+  padding: 10px;
+  margin: 0;
+}
+
+hr{
+  border-top: 2px dotted #1f2336;
+}
+
+.dropzone {
+  color: #fff;
+  transition: 0.2s;
+  background-color: rgba(200,200,200,0);
+}
+
+.dropzone .remove-btn {
+  color: rgb(255,255,255);
+}
+
+.dropzone.dragover {
+  color: #fff;
+  background: none;
+    font-size: 13px;
+}
+
+.dropzone.dragover .file-hint {
+  color: #fff;
+  background: none;
+  border: 2px dotted #fff;
+}
+
+.dropzone .file-hint {
+  color: #fff;
+  transition: 0.2s;
+  border: 2px dotted #fff;
+}
+
+#watchlist{
+  background-color: inherit !important;
+  border: 1px solid #393f5e !important;
+  color: #fff !important;
+}
+
+.post-image{
+    transition: .5s;
+}
+.post-image:hover{
+    transform: translateY(-5px);
+}
+.full-image {
+  opacity: 0;
+  transform: translateY(15px); /* Optional: slight downward shift */
+  animation: fadeIn 0.1s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

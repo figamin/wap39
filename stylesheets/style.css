@@ -1,3 +1,82 @@
+#quick-reply #emo{
+    display: none;
+}
+
+label:has(.capcode) .name {
+    color: red !important;
+}
+
+form table tr th {
+max-width: 100px;
+padding: 0 5px;
+}
+
+#quick-reply #toggleEmotes{
+    display:none;
+}
+
+div.post.reply .post-image:not([src*="//img.youtube.com/vi"]):not([src^="/static/"]) {
+  max-width: 125px;
+  max-height: 125px;
+  width: auto !important;
+  height: auto !important;
+  display: block;
+}
+
+div.post.reply .post-image[src*="//img.youtube.com/vi"] {
+  max-width: 125px;
+  max-height: 125px;
+  width: auto !important;
+  height: auto !important;
+  display: block;
+}
+
+div.post.reply .post-image[src*="//img.youtube.com/vi"]:hover {
+    opacity: 0.8;
+}
+
+#randomhead {
+  display: block;
+  margin:auto;
+  text-align: center;
+}
+
+@media (max-width: 500px) {
+  #randomhead img {
+  width: 100%;
+  height: 100%;
+  }
+}
+
+.intro span.capcode::after {
+    content: "";
+    display: inline-block;
+    width: 15px;
+    height: 16px;
+    margin-left: 5px;
+    background-image: url('https://39chan.moe/static/staff.png');
+    vertical-align: middle;
+}
+
+#email_selectbox{
+    width: 190px;
+}
+
+span.mikutext {
+    background: none;
+    color:#00b585;
+}
+
+span.redtext{
+    color: red;
+    text-shadow: rgba(112,0,0,1) 0px 0px 16px;
+    font-weight: bold;
+}
+
+.intro a{
+    text-decoration: none;
+}
+
 body {
   background: #EEF2FF url('img/fade-blue.png') repeat-x 50% 0%;
   color: black;
@@ -10,6 +89,11 @@ body {
 
 .hidden {
   display: none;
+}
+
+span.omitted {
+    color: #707070;
+    margin-top: 10px;
 }
 
 a,a:visited {
@@ -80,7 +164,7 @@ header div.subtitle {
 }
 
 form {
-  margin-bottom: 4em;
+  margin-bottom: 1em;
 }
 
 form table {
@@ -120,11 +204,11 @@ form table.mod tr td {
 
 form table tr th {
   text-align: left;
-  padding: 4px;
 }
 
 form table tr th {
   background: #98E;
+  border: 1px solid #000;
 }
 
 form table tr td div.center {
@@ -187,7 +271,7 @@ div.banner a:hover {
 
 img.banner,img.board_image {
   display: block;
-  border: 1px solid #a9a9a9;
+  border: 1px solid #34345C;
   margin: 12px auto 0 auto;
 }
 
@@ -541,7 +625,7 @@ table.mod.config-editor input[type="text"] {
 }
 
 .desktop-style div.boardlist:nth-child(1) {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
@@ -666,14 +750,15 @@ pre {
   max-width: 95%
 }
 
+
 .theme-catalog div.grid-size-vsmall {
   min-width:90px; max-width: 90px;
   max-height: 148px;
 }
 
 .theme-catalog div.grid-size-small img {
-  max-height: 33%;
-  max-width: 95%
+    max-height: 45%;
+    max-width: 95%;
 }
 
 .theme-catalog div.grid-size-small {
@@ -987,7 +1072,7 @@ div.boardlist a {
 /* Threads */
 /* Thread Footer */
 #thread-interactions {
-  margin: 8px 0;
+  margin: 0;
   clear: both;
 }
 
@@ -997,7 +1082,7 @@ div.boardlist a {
 
 #thread-links > a {
   padding-left: none;
-  padding-right: 10px;
+  padding-right: 1px;
 }
 
 #thread-quick-reply {
@@ -1234,35 +1319,48 @@ div.mix {
 	display: inline-block;
 }
 
-.ban-reason-table {
-  margin: 10px auto;
-  border-collapse: collapse;
-  width: auto;
-  font-size: 10pt;
+.ban-reason-table .warning-reason-table tr td:first-child {
+  text-align: right;
+  padding-right: 10px;
 }
 
-.ban-reason-table th,
-.ban-reason-table td {
-  border: 1px solid #98E;
-  padding: 4px 8px;
-  text-align: left;
-}
-
-.ban-reason-table th {
-  background-color: #98E;
-  color: black;
-  font-weight: bold;
-}
-
-.ban-reason-table tr:nth-child(even) td {
-  background-color: #EEF2FF;
-}
-
-.ban-reason-table tr:nth-child(odd) td {
-  background-color: #FFFFFF;
-}
-
-.ban-reason-table tr:hover td {
-  background-color: #D6DAF0;
+.ban-reason-table .warning-reason-table tr:hover td {
   cursor: pointer;
+  background-color: rgba(100%,100%,100%,0.2);
+}
+
+#emotebox {
+    width: 400px;
+    height: 100px;
+    overflow-y: auto;
+    padding: 5px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    display: none;
+}
+.emote{
+    margin-right: 5px;
+    transition: .1s;
+}
+
+.emote:hover{
+    cursor:pointer;
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+.dialog, .suboption-list > div:last-of-type, :root.catalog-hover-expand .catalog-container:hover > .post {
+    background-color: inherit !important;
+    border-color: rgb(40,42,46) !important;
+}
+
+@media only screen and (max-width: 500px) {
+  img.banner, img.board_image {
+  width: 320px !important;
+  height: 80px !important;
+}
+    
+    #emotebox{
+        width: 280px;
+    }
 }

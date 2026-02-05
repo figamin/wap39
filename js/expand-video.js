@@ -81,18 +81,12 @@ function setupVideo(thumb, url) {
 				mouseDown = false;
 			}, false);
 			video.addEventListener("mouseout", function(e) {
-				if (mouseDown && e.clientX - video.getBoundingClientRect().left <= 0) {
+				if (mouseDown && (e.clientX <= video.getBoundingClientRect().left)) {
 					unexpand();
 				}
 				mouseDown = false;
 			}, false);
 		}
-	}
-
-	function setVolume() {
-		const volume = setting("videovolume");
-		video.volume = volume;
-		video.muted = (volume === 0);
 	}
 
 	// Clicking on thumbnail expands video
@@ -111,21 +105,15 @@ function setupVideo(thumb, url) {
 			video.parentNode.parentNode.removeAttribute('style');
 			thumb.style.display = "none";
 
-			setVolume();
+			video.muted = (setting("videovolume") == 0);
+			video.volume = setting("videovolume");
 			video.controls = true;
 			if (video.readyState == 0) {
 				video.addEventListener("loadedmetadata", expand2, false);
 			} else {
 				setTimeout(expand2, 0);
 			}
-			let promise = video.play();
-			if (promise !== undefined) {
-				promise.then(_ => {
-				}).catch(_ => {
-					video.muted = true;
-					video.play();
-				});
-			}
+			video.play();
 			e.preventDefault();
 		}
 	}, false);
@@ -170,16 +158,10 @@ function setupVideo(thumb, url) {
 			videoContainer.style.display = "inline";
 			videoContainer.style.position = "fixed";
 
-			setVolume();
+			video.muted = (setting("videovolume") == 0);
+			video.volume = setting("videovolume");
 			video.controls = false;
-			let promise = video.play();
-			if (promise !== undefined) {
-				promise.then(_ => {
-				}).catch(_ => {
-					video.muted = true;
-					video.play();
-				});
-			}
+			video.play();
 		}
 	}, false);
 

@@ -1,0 +1,139 @@
+body {
+	background: #1d1f21 none;
+	color: #c5c8c6;
+	color-scheme: dark;
+}
+div.banner {
+	background: #1D1D21;
+	border: 1px solid #111;
+}
+a, a:link, a:visited, .intro a.email span.name {
+	color: #81a2be !important;
+	  text-decoration: none;
+}
+#quick-reply table {
+	background: #282a2e;
+}
+#quick-reply input[type="text"], #quick-reply textarea {
+	background: rgb(26, 27, 29);
+	color: rgb(197,200,198);
+}
+a:link:hover {
+	color: #5F89AC !important;
+}
+a.post_no {
+	color: #800000;
+}
+.intro span.name {
+	color: #c5c8c6;
+}
+div.post.reply {
+	background: #282a2e;
+	border-color: #282a2e;
+}
+div.post.reply.highlighted {
+	background: #1D1D21;
+    	border: 1px solid #111;
+}
+div.post.reply div.body a {
+	color: navy;
+}
+.intro span.subject {
+	color: #b294bb;
+}
+form table tr th {
+	background-color: #282a2e;
+    color: #c5c8c6;
+    font-weight: bold;
+    border: 1px solid #111;
+    padding: 0 5px;
+    font-size:10pt;
+}
+div.ban h2 {
+	background: #1D1D21;
+	color: inherit;
+}
+div.ban {
+	background: #282a2e;
+    	border-color: #1D1D21;
+}
+div.ban p {
+	color: #c5c8c6;
+}
+div.pages {
+	background: #282a2e;
+	border-color: #111;
+}
+div.pages a.selected {
+	color: #800;
+}
+
+header h1 {
+    font-family: Tahoma, sans-serif;
+    font-size: 28px;
+    color: #c5c8c6;
+    font-weight: bold;
+    letter-spacing: -2px;
+    margin-top: 0px;
+}
+
+header div.subtitle,h1 {
+    color: #c5c8c6;
+}
+
+.dropzone .file-hint {
+  color: #c5c8c6;
+}
+hr {
+	border: none;
+	border-top: 1px solid #282a2e;
+	height: 0;
+}
+div.boardlist {
+	color: #B86;
+}
+div.boardlist a {
+	color: #800;
+}
+table.modlog tr th {
+	background: #EA8;
+}
+input[type="text"], input[type="password"], textarea {
+		margin: 0px;
+	margin-right: 2px;
+	padding: 2px 4px 3px 4px;
+	border: 1px solid #000;
+  background-color: #282a2e;
+  color: #c5c8c6;
+	outline: none;
+	font-family: arial, helvetica, sans-serif;
+	font-size: 10pt;
+}
+.desktop-style div.boardlist:nth-child(1) {
+    border-bottom: none;
+}
+.theme-catalog div.thread:hover {
+    background: rgba(73,73,73,0.12);
+    border: 2px solid rgba(184,184,184,0.34);
+}
+
+img.banner, img.board_image {
+    border: 1px solid #000;
+}
+/* options.js */
+#options_div, #alert_div {
+	background: #282a2e;
+}
+
+/* 4chanX Overrides */
+.dialog, .suboption-list > div:last-of-type, :root.catalog-hover-expand .catalog-container:hover > .post {
+    background-color: rgba(40,42,46,.9) !important;
+    border-color: black !important;
+    box-shadow: -5px 1px 10px rgba(0, 0, 0, 0.20);
+}
+div.boardlist {
+    color: #c5c8c6;
+}
+span.quote {
+    color: #b5bd68;
+}

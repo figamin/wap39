@@ -1,0 +1,152 @@
+body{
+    font-family: "Verdana"; 
+    font-size: 10pt;
+    background-image:url(https://39chan.moe/stylesheets/img/silhouette_gradient.png);
+    background-color: rgb(240, 255, 255);
+    background-position:100% 15%;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+a {
+    color: #2f4b60;
+    text-decoration: underline;
+}
+
+a:visited {
+    color: #2f4b60;
+    text-decoration: underline;
+}
+
+a:hover{
+    color: #5A7F91;
+}
+
+div.post.reply a {
+    color: #2f4b60 !important;
+}
+
+div.post.reply a:visited {
+    color: #2f4b60 !important;
+}
+
+div.post.reply a:hover{
+    color: #5A7F91 !important;
+}
+
+img.board_image{
+    border: none;
+}
+
+div.post.reply {
+    background-color: #C9CBCC;
+    border: 1px solid #C1C1C1;
+    border-radius: 0px 20px;
+}
+
+div.post.reply:hover{
+    background: #D2D4D6;
+}
+
+.intro span.name {
+    color: #259f73;
+    font-weight: 900;
+    font-size: 8.5pt;
+}
+
+span.trip{
+    color: #00746b;
+}
+
+span.heading {
+    color: #000000;
+}
+
+form table tr th {
+    background: none;
+    border: none;
+    font-weight: 100;
+}
+
+header div.subtitle, h1 {
+    color: #8563aa;
+    letter-spacing: 0px;
+    font-size: 10pt;
+    font-weight: 100;
+}
+
+div.banner {
+    background: none;
+    color: #8563aa;
+    font-weight: 100;
+}
+
+div.banner a{
+    color: #2f4b60;
+    font-weight: 100;
+    font-size: 15px;
+}
+
+div.banner a:hover{
+    color: #5A7F91;
+    text-decoration: underline;
+    font-weight: 100;
+    font-size: 15px;
+}
+
+div.post.reply.highlighted {
+    background: #D2D4D6;
+}
+
+.desktop-style div.boardlist:nth-child(1) {
+    box-shadow: none;
+    border: none;
+    background: none;
+}
+
+div.boardlist {
+    color: #000;
+    font-size: 13px;
+}
+
+hr{
+    display: none;
+}
+
+.intro span.subject{
+    color: #5a7f91;
+    font-weight: 100;
+}
+
+div.pages {
+    color: #89A;
+    background: #D6DAF0;
+    display: inline-block;
+    padding: 8px;
+    margin: 8px 0 4px 0;
+    border-right: 1px solid #B7C5D9;
+    border-bottom: 1px solid #B7C5D9;
+}
+
+div.pages {
+    font-weight: 100;
+    text-decoration: none;
+    color: #000;
+    background: none;
+    padding: 2px;
+    margin: 8px 0 4px 0;
+    border: 4px #000 double;
+}
+
+div.pages a{
+    text-decoration: underline;
+}
+
+.unimportant{
+    font-size: 13px;
+}
+
+.theme-catalog div.thread {
+    background: none;
+    border: none;
+}

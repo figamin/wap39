@@ -1,0 +1,130 @@
+body{
+    background-image: url(img/starry.gif);
+    background-repeat: round;
+    font-family: 'Times New Roman';
+    color: yellow;
+    font-size: 15px;
+}
+
+img.banner, img.board_image {
+    border: none;
+}
+
+header h1 {
+    color: yellow;
+    font-family: 'Comic Sans Ms';
+    font-size: 35px;
+}
+
+header div.subtitle{
+    color: white;
+    font-family: 'Comic Sans Ms';
+    font-size: 15px;
+}
+
+a, a:visited {
+    text-decoration: underline;
+    color: white;
+}
+
+hr{
+    border:0;
+    height:2px;
+    background:url(img/rline.gif);
+}
+
+div.post.reply {
+    background: black;
+    color: white;
+    border: 1px solid yellow;
+}
+
+.intro span.name {
+    color: red;
+    font-size: 20px;
+}
+
+.intro span.subject {
+    color: yellow;
+    font-size: 20px;
+}
+
+form table tr th {
+    background: black;
+    border: 1px solid red;
+}
+
+div.blotter {
+    font-family: 'Times New Roman';
+}
+
+div.blotter a{
+    font-family: 'Times New Roman';
+}
+
+div.boardlist{
+    color: white;
+    font-size: 15px;
+    box-shadow: 0;
+    border-bottom: 0;
+    background: none;
+    position: relative;
+}
+
+.desktop-style div.boardlist:nth-child(1) {
+    color: white;
+    font-size: 15px;
+    box-shadow: 0;
+    border-bottom: 0;
+    background: none;
+}
+
+div.pages {
+    color: yellow;
+    background: black;
+    border: 1px solid red;
+}
+
+div.pages a{
+    color: yellow;
+}
+
+div.post.reply.highlighted {
+    background: grey;
+}
+
+div.banner {
+    background-color: red;
+    font-size: 18px;
+}
+
+.theme-catalog div.thread {
+    font-size: 15px;
+    border: none;
+    background: none;
+}
+
+.theme-catalog div.thread:hover {
+    background: none;
+}
+
+div.ban h2 {
+    background: red;
+    color: white;
+}
+
+div.ban {
+    background: black;
+    color: white;
+    border: 1px solid white;
+}
+
+span.spoiler {
+    background: white;
+    color: white;
+    padding: 0 1px;
+}
+
+span.spoiler:hover {
+    background: none;
+}

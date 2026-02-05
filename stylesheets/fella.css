@@ -1,0 +1,184 @@
+body {
+  font-size: 9pt;
+  font-family: Verdana, sans-serif;
+  background: #CCD9C8;
+  color: #000;
+}
+
+div.banner {
+  color: #262424;
+  background: none;
+}
+
+div.banner a {
+  color: #196BA7;
+}
+
+div.banner a:hover {
+  color: #196BA7;
+  text-decoration: underline;
+}
+
+a{
+    color: #196BA7;
+    text-decoration: none;
+}
+
+a:hover{
+    text-decoration: underline;
+}
+
+a:visited{
+    color: #3B5A4A;
+}
+
+div.post.reply div.body a {
+  color: #196BA7;
+}
+
+img.banner, img.board_image {
+  display: block;
+  border: none;
+  box-shadow: 0px 0px 5px 0.5px rgba(0,0,0,0.5);
+  margin: 30px auto 0 auto;
+}
+
+h1 {
+  color: #262424;
+  font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+  font-size: 27px;
+}
+
+header div.subtitle, h1 {
+  color: #262424;
+}
+
+.desktop-style div.boardlist:nth-child(1) {
+  position: absolute;
+  padding: 10px;
+  background: #617566;
+  border-bottom: 1px solid #313F3A;
+  box-shadow: 0;
+}
+
+input[type="button"], input[type="submit"] {
+    border: 1px solid #8FA291;
+    border-radius: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: #337287;
+    background: linear-gradient(to bottom, #edf7e7 0%,#b6c8ad 5%,#b6c8ad 95%,#9eb09c 100%);
+    cursor: pointer;
+}
+
+input[type="button"]:hover, input[type="submit"]:hover {
+    background: linear-gradient(to bottom, #edf7e7 0%,#dfe7d8 5%,#c3d6b9 95%,#9eb09c 100%);
+}
+
+input[type="text"], input[type="password"], textarea{
+    border-radius: 6px;
+    border: 1px solid #555;
+    box-shadow: inset 0 0 3px #CFCFCF;
+}
+
+div.boardlist.bottom{
+    display: none;
+}
+
+div.boardlist{
+  color: #C0D0CA;
+  position: absolute;
+  padding: 10px;
+  background: #617566;
+  border-bottom: 1px solid #313F3A;
+}
+
+div.boardlist a{
+  color: #C0D0CA;
+  font-size: 8pt;
+}
+
+form table tr th {
+  border: 1px solid #304030;
+  background: #E6EDE4;
+}
+
+.intro span.name {
+  font: 13.5pt Trebuchet MS,sans-serif;
+  color: #304030;
+  font-weight: bold;
+}
+
+.intro span.capcode{
+    font: 13.5pt Trebuchet MS,sans-serif;
+}
+
+.intro span.name:hover{
+    text-decoration: underline;
+}
+
+.intro span.subject{
+  color: #262424;
+  font: 13.5pt Trebuchet MS,sans-serif;
+}
+
+.intro time{
+    color: #778584;
+    font-size: 8.25pt;
+}
+
+.fileinfo{
+    color: #778584;
+    font-size: 8.25pt;
+}
+
+.fileinfo a{
+    color: #778584;
+    text-decoration: none;
+}
+
+.fileinfo a:hover{
+    text-decoration: underline;
+}
+
+.intro a.post_no, p.intro a.email, p.intro a.post_anchor {
+  color: #778584;
+  font-size: 8.25pt;
+}
+
+div.post.reply{
+  border-radius: 6px;
+  border: 1px solid #B5BFB5;
+  background: #DDE5D8;
+  color: #2C3635;
+}
+
+div.post.reply.highlighted {
+  background: #ecf1e9;
+}
+
+div.pages{
+      color: #000;
+      background: #DDE5D8;
+      border: 1px solid #B5BFB5;
+}
+
+.theme-catalog div.thread:hover {
+  background: inherit;
+  border-color: #2C3635;
+}
+
+div.ban{
+    background: #DAE4D9;
+    border: 1px solid #A6B2A6;
+}
+
+div.ban h2 {
+  background: #E6EDE4;
+  border-top: 1px solid #A6B2A6;
+  border-bottom: 1px solid #A6B2A6;
+}
+
+hr{
+    border-top: 1px solid #A6B2A6;
+}
